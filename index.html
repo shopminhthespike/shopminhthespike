@@ -1176,7 +1176,14 @@ accountPassword.value=x.accountPassword||"";
     msg("Đã cập nhật đơn.");
     loadAdminOrders();
    };
-   div.append(select,delivery,note,save);
+  div.append(
+ select,
+ delivery,
+ note,
+ accountUsername,
+ accountPassword,
+ save
+);
    box.appendChild(div);
   });
  }catch(e){box.textContent=e.message}
