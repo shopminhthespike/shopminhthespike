@@ -1165,6 +1165,13 @@ accountPassword.value=x.accountPassword||"";
    const save=document.createElement("button");
    save.textContent="LƯU CẬP NHẬT";
    save.onclick=async()=>{
+    await doc.ref.update({
+     status:select.value,
+     deliveryStatus:delivery.value,
+     adminNote:note.value,
+     accountUsername:accountUsername.value.trim(),
+     accountPassword:accountPassword.value
+    });
     await doc.ref.update({status:select.value,deliveryStatus:delivery.value,adminNote:note.value});
     msg("Đã cập nhật đơn.");
     loadAdminOrders();
