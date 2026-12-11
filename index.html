@@ -1,136 +1,116 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
 <title>SHOPMINHTHESPIKE</title>
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#080d18;
- color:white;
- font-family:Arial,sans-serif;
-}
-header{
- background:#111d30;
- padding:16px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:1px solid #e5b94b;
-}
-.logo{
- color:#ffd36b;
- font-size:20px;
- font-weight:bold;
-}
-button{
- padding:11px 15px;
- border:0;
- border-radius:8px;
- background:#e6b94d;
- color:#17120a;
- font-weight:bold;
-}
-nav{
- display:none;
- background:#142239;
- padding:10px;
-}
-nav button{
- display:block;
- width:100%;
- margin:5px 0;
- background:#263a58;
- color:white;
- text-align:left;
-}
-main{
- max-width:900px;
- margin:auto;
- padding:15px;
-}
+body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif}
+header{background:#111d30;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:2px solid #e5b94b;position:sticky;top:0;z-index:10}
+.logo{color:#ffd36b;font-weight:bold;font-size:18px}
+button{padding:11px 14px;border:0;border-radius:8px;background:#e6b94d;color:#17120a;font-weight:bold;cursor:pointer;margin:3px}
+button:active{transform:scale(.97)}
+.secondary{background:#263a58;color:white}
+nav{display:none;background:#142239;padding:10px;position:sticky;top:60px;z-index:9}
+nav button{display:block;width:100%;text-align:left;background:#263a58;color:white;margin:5px 0}
+main{max-width:950px;margin:auto;padding:14px}
 .hidden{display:none!important}
-.hero,.panel{
- background:#142239;
- border:1px solid #344968;
- border-radius:13px;
- padding:18px;
- margin:12px 0;
-}
+.hero,.panel{background:#142239;border:1px solid #344968;border-radius:14px;padding:17px;margin:13px 0}
 .hero{text-align:center}
 h1,h2,h3{color:#ffd36b}
 .title{text-align:center}
-input,select,textarea{
- display:block;
- width:100%;
- padding:12px;
- margin:9px 0;
- background:#080f1d;
- color:white;
- border:1px solid #52627b;
- border-radius:8px;
-}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:12px;
-}
-.product,.item{
- background:#1b2b43;
- border:1px solid #40516c;
- padding:13px;
- border-radius:10px;
- margin:9px 0;
-}
-.product img{
- width:100%;
- height:140px;
- object-fit:cover;
-}
+input,select,textarea{display:block;width:100%;padding:12px;margin:9px 0;background:#080f1d;color:white;border:1px solid #52627b;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.product,.item{background:#1b2b43;border:1px solid #40516c;padding:13px;border-radius:10px;margin:9px 0}
+.product img{width:100%;height:150px;object-fit:cover;border-radius:8px}
 .price,.gold{color:#ffd36b;font-weight:bold}
 .green{color:#50e6a0}
 .red{color:#ff7373}
-footer{
- text-align:center;
- color:#9aa8bb;
- padding:20px;
-}
+footer{text-align:center;color:#9aa8bb;padding:20px}
+.small{padding:8px;font-size:12px}
+.toprow{display:flex;justify-content:space-between;gap:10px;padding:15px;margin:9px 0;background:linear-gradient(110deg,#253b5c,#172840,#354967);border:1px solid #e6b94d;border-radius:10px;animation:topMove 2.5s infinite alternate}
+.toprow:first-child{background:linear-gradient(100deg,#76551a,#302747,#76551a);background-size:200%;animation:shine 3s infinite}
+@keyframes topMove{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@keyframes shine{to{background-position:200% center}}
+.service-card{background:linear-gradient(135deg,#1b3452,#101b30);border:1px solid #e6b94d;border-radius:12px;padding:15px;text-align:center}
+.service-card h3{font-size:19px}
+.service-card p{color:#c8d3e5}
+.service-price{font-size:18px;color:#ffd36b;font-weight:bold}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:15px;z-index:1000}
+.modalbox{width:100%;max-width:480px;max-height:85vh;overflow-y:auto;background:linear-gradient(145deg,#192e4b,#080f1d);border:2px solid #e6b94d;border-radius:18px;padding:22px;text-align:center;box-shadow:0 0 35px #e6b94d55;animation:popup .35s ease}
+.modalbox h2{font-size:25px;text-shadow:0 0 12px #e6b94d}
+.modalbox p{line-height:1.6}
+.modalbox img{max-width:100%;border-radius:10px}
+@keyframes popup{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+#toast{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#263a58;border:1px solid #e6b94d;padding:13px 18px;border-radius:10px;z-index:2000;max-width:90%;text-align:center}
+.auth-buttons{display:flex;gap:5px;flex-wrap:wrap}
+.auth-buttons button{flex:1}
+.badge{display:inline-block;background:#e6b94d;color:#17120a;padding:5px 10px;border-radius:20px;font-weight:bold;font-size:12px}
+@media(max-width:450px){.logo{font-size:15px}header button{padding:9px;font-size:12px}.toprow{font-size:13px}}
 </style>
 </head>
+
 <body>
- <header>
- <div class="logo">SHOPMINHTHESPIKE</div>
- <button onclick="toggleMenu()">☰ MENU</button>
+
+<header>
+ <div class="logo">👑 SHOPMINHTHESPIKE</div>
+ <div>
+  <button onclick="go('account')">👤 ĐĂNG NHẬP</button>
+  <button onclick="toggleMenu()">☰</button>
+ </div>
 </header>
 
 <nav id="menu">
  <button onclick="go('home')">🏠 Trang chủ</button>
  <button onclick="go('top')">🏆 TOP NẠP</button>
  <button onclick="go('products')">🛒 Cửa hàng</button>
- <button onclick="go('account')">👤 Thông tin tài khoản</button>
- <button onclick="go('services')">🎮 Đặt dịch vụ</button>
- <button onclick="go('serviceHistory')">📋 Đơn dịch vụ khác</button>
+ <button onclick="go('services')">🎮 Cày Ball - Vàng - EXP</button>
+ <button onclick="go('account')">👤 Tài khoản</button>
+ <button onclick="go('serviceHistory')">📋 Đơn dịch vụ</button>
  <button onclick="go('transactions')">💳 Lịch sử giao dịch</button>
  <button onclick="go('purchases')">📦 Lịch sử mua nick</button>
- <button onclick="go('admin')">⚙️ Quản trị</button>
+ <button id="adminMenu" class="hidden" onclick="go('admin')">⚙️ QUẢN TRỊ ADMIN</button>
 </nav>
 
 <main>
 
 <section id="home">
  <div class="hero">
+  <span class="badge">SHOP GAME THE SPIKE</span>
   <h1>SHOPMINHTHESPIKE</h1>
   <p>Chuyên bán tài khoản game The Spike từ thường đến VIP.</p>
   <p>Nhận cày Ball + Vàng giá tốt, tặng EXP.</p>
-  <p>Liên hệ Zalo: <b>0383511257</b></p>
-  <button onclick="go('products')">VÀO CỬA HÀNG</button>
+  <p>📞 Zalo: <b>0383511257</b></p>
+  <button onclick="go('products')">🛒 VÀO CỬA HÀNG</button>
+  <button onclick="go('services')">🎮 ĐẶT CÀY THUÊ</button>
  </div>
+
+ <h2 class="title">🔥 DỊCH VỤ CỦA SHOP</h2>
+ <div class="grid">
+  <div class="service-card">
+   <h3>⚽ CÀY BALL</h3>
+   <p>Nhận cày Ball theo yêu cầu.</p>
+   <button onclick="go('services')">ĐẶT NGAY</button>
+  </div>
+  <div class="service-card">
+   <h3>💰 CÀY VÀNG</h3>
+   <p>Nhận cày vàng cho tài khoản.</p>
+   <button onclick="go('services')">ĐẶT NGAY</button>
+  </div>
+  <div class="service-card">
+   <h3>⭐ CÀY EXP</h3>
+   <p>Hỗ trợ tăng EXP tài khoản.</p>
+   <button onclick="go('services')">ĐẶT NGAY</button>
+  </div>
+ </div>
+
  <div class="panel">
   <h2 class="title">🏆 TOP NẠP NỔI BẬT</h2>
-  <div id="homeTop"></div>
+  <div id="homeTop">Đang tải TOP...</div>
  </div>
 </section>
 
@@ -151,24 +131,51 @@ footer{
 
 <section id="account" class="hidden">
  <h2 class="title">👤 TÀI KHOẢN</h2>
+
  <div class="panel" id="authArea">
-  <input id="email" type="email" placeholder="Email">
-  <input id="password" type="password" placeholder="Mật khẩu">
-  <button onclick="login()">ĐĂNG NHẬP</button>
-  <button onclick="register()">ĐĂNG KÝ</button>
-  <button onclick="resetPassword()">QUÊN MẬT KHẨU</button>
+  <h3>ĐĂNG NHẬP / ĐĂNG KÝ</h3>
+  <input id="email" type="email" placeholder="Nhập email">
+  <input id="password" type="password" placeholder="Nhập mật khẩu">
+  <div class="auth-buttons">
+   <button onclick="login()">ĐĂNG NHẬP</button>
+   <button class="secondary" onclick="register()">ĐĂNG KÝ</button>
+  </div>
+  <button class="secondary" onclick="resetPassword()">QUÊN MẬT KHẨU</button>
  </div>
+
  <div class="panel hidden" id="loggedArea">
-  <h3>Thông tin tài khoản</h3>
+  <h3>THÔNG TIN TÀI KHOẢN</h3>
   <p>Email: <b id="myEmail"></b></p>
+  <p id="accountRole"></p>
   <button onclick="resetPassword()">ĐỔI MẬT KHẨU QUA EMAIL</button>
   <button onclick="logout()">ĐĂNG XUẤT</button>
  </div>
 </section>
 
 <section id="services" class="hidden">
- <h2 class="title">THÔNG TIN ĐẶT DỊCH VỤ</h2>
+ <h2 class="title">🎮 DỊCH VỤ CÀY THUÊ</h2>
+
+ <div class="grid">
+  <div class="service-card">
+   <h3>⚽ CÀY BALL</h3>
+   <p>Giá dịch vụ:</p>
+   <div class="service-price">Liên hệ shop</div>
+  </div>
+  <div class="service-card">
+   <h3>💰 CÀY VÀNG</h3>
+   <p>Giá dịch vụ:</p>
+   <div class="service-price">Liên hệ shop</div>
+  </div>
+  <div class="service-card">
+   <h3>⭐ CÀY EXP</h3>
+   <p>Giá dịch vụ:</p>
+   <div class="service-price">Tặng kèm</div>
+  </div>
+ </div>
+
  <div class="panel">
+  <h2>📝 ĐẶT DỊCH VỤ</h2>
+  <p>Vui lòng đăng nhập trước khi gửi đơn.</p>
   <label>Chọn dịch vụ</label>
   <select id="serviceType">
    <option>Cày Ball</option>
@@ -178,88 +185,99 @@ footer{
   </select>
   <input id="gameAccount" placeholder="Tên tài khoản game">
   <input id="contact" placeholder="Thông tin liên hệ Zalo">
-  <button onclick="sendService()">GỬI ĐƠN</button>
+  <textarea id="serviceNote" placeholder="Ghi chú / yêu cầu thêm"></textarea>
+  <button onclick="sendService()">GỬI ĐƠN DỊCH VỤ</button>
+  <p>Liên hệ Zalo: <b>0383511257</b></p>
  </div>
 </section>
 
 <section id="serviceHistory" class="hidden">
- <h2 class="title">ĐƠN DỊCH VỤ KHÁC</h2>
+ <h2 class="title">📋 ĐƠN DỊCH VỤ</h2>
  <div id="serviceList"></div>
 </section>
 
 <section id="transactions" class="hidden">
- <h2 class="title">LỊCH SỬ GIAO DỊCH</h2>
+ <h2 class="title">💳 LỊCH SỬ GIAO DỊCH</h2>
  <div id="transactionList"></div>
 </section>
 
 <section id="purchases" class="hidden">
- <h2 class="title">LỊCH SỬ MUA NICK</h2>
+ <h2 class="title">📦 LỊCH SỬ MUA NICK</h2>
  <div id="purchaseList"></div>
 </section>
 
 <section id="admin" class="hidden">
- <h2 class="title">⚙️ QUẢN TRỊ SHOP</h2>
-
- <div class="panel">
-  <h3>Thêm sản phẩm</h3>
-  <input id="pName" placeholder="Tên sản phẩm">
-  <input id="pPrice" type="number" placeholder="Giá bán">
-  <select id="pCategory">
-   <option value="vip">Acc thường - VIP</option>
-   <option value="clone">Clone Ball</option>
-   <option value="lucky">Vòng quay may mắn</option>
-  </select>
-  <input id="pImage" placeholder="Link ảnh sản phẩm">
-  <input id="pAvailable" type="number" placeholder="Số acc còn">
-  <input id="pSold" type="number" placeholder="Số acc đã bán">
-  <textarea id="pDescription" placeholder="Mô tả"></textarea>
-  <button onclick="addProduct()">THÊM SẢN PHẨM</button>
+ <div id="adminDenied" class="panel hidden">
+  <h2>⛔ KHÔNG CÓ QUYỀN TRUY CẬP</h2>
+  <p>Vui lòng đăng nhập bằng tài khoản ADMIN.</p>
+  <button onclick="go('account')">ĐĂNG NHẬP</button>
  </div>
 
- <div class="panel">
-  <h3>Cập nhật TOP NẠP</h3>
-  <input id="topEmail" placeholder="Email khách hàng">
-  <input id="topAmount" type="number" placeholder="Số tiền nạp">
-  <button onclick="addTopup()">CẬP NHẬT TOP</button>
- </div>
+ <div id="adminPanel" class="hidden">
+  <h2 class="title">⚙️ QUẢN TRỊ SHOP</h2>
 
- <div class="panel">
-  <h3>Quản lý sản phẩm</h3>
-  <div id="adminProducts"></div>
- </div>
+  <div class="panel">
+   <h3>➕ THÊM SẢN PHẨM</h3>
+   <input id="pName" placeholder="Tên sản phẩm">
+   <input id="pPrice" type="number" placeholder="Giá bán">
+   <select id="pCategory">
+    <option value="vip">Acc thường - VIP</option>
+    <option value="clone">Clone Ball</option>
+    <option value="lucky">Vòng quay may mắn</option>
+   </select>
+   <input id="pImage" placeholder="Link ảnh sản phẩm">
+   <input id="pAvailable" type="number" placeholder="Số acc còn">
+   <input id="pSold" type="number" placeholder="Số acc đã bán">
+   <textarea id="pDescription" placeholder="Mô tả sản phẩm"></textarea>
+   <button onclick="addProduct()">THÊM SẢN PHẨM</button>
+  </div>
 
- <div class="panel">
-  <h3>Đơn dịch vụ</h3>
-  <div id="adminServices"></div>
- </div>
+  <div class="panel">
+   <h3>🏆 CẬP NHẬT TOP NẠP</h3>
+   <input id="topEmail" placeholder="Email khách hàng">
+   <input id="topAmount" type="number" placeholder="Số tiền nạp">
+   <button onclick="addTopup()">CẬP NHẬT TOP</button>
+  </div>
 
- <div class="panel">
-  <h3>Đơn mua nick</h3>
-  <div id="adminPurchases"></div>
- </div>
+  <div class="panel">
+   <h3>📦 QUẢN LÝ SẢN PHẨM</h3>
+   <div id="adminProducts"></div>
+  </div>
 
- <div class="panel">
-  <h3>Giao dịch</h3>
-  <div id="adminTransactions"></div>
+  <div class="panel">
+   <h3>🎮 ĐƠN DỊCH VỤ</h3>
+   <div id="adminServices"></div>
+  </div>
+
+  <div class="panel">
+   <h3>🛒 ĐƠN MUA NICK</h3>
+   <div id="adminPurchases"></div>
+  </div>
+
+  <div class="panel">
+   <h3>💳 GIAO DỊCH</h3>
+   <div id="adminTransactions"></div>
+  </div>
  </div>
 </section>
 
 </main>
+
 <footer>© 2026 SHOPMINHTHESPIKE</footer>
 
-<!-- BẢNG THÔNG BÁO -->
+<!-- THÔNG BÁO MỞ ĐẦU -->
 <div id="welcomeNotice" class="modal">
  <div class="modalbox">
   <h2>🎉 THÔNG BÁO</h2>
-  <p>Chào mừng bạn đến với SHOPMINHTHESPIKE!</p>
+  <p><b>Chào mừng bạn đến với SHOPMINHTHESPIKE!</b></p>
   <p>Shop chuyên bán Acc Game The Spike từ acc thường đến VIP, phù hợp với nhu cầu của mọi người.</p>
-  <p>SHOPMINHTHESPIKE nhận cày Ball + Vàng giá siêu rẻ (tặng EXP).</p>
-  <p>Trao đổi liên hệ Zalo: <b>0383511257</b></p>
+  <p>⚽ SHOPMINHTHESPIKE nhận cày Ball + Vàng giá siêu rẻ (tặng EXP).</p>
+  <p>📞 Trao đổi liên hệ Zalo:</p>
+  <h2>0383511257</h2>
   <button onclick="closeNotice()">ĐÃ HIỂU</button>
  </div>
 </div>
 
-<!-- CHI TIẾT SẢN PHẨM -->
 <div id="detailModal" class="modal hidden">
  <div class="modalbox">
   <button onclick="closeDetail()">ĐÓNG ✕</button>
@@ -267,13 +285,12 @@ footer{
  </div>
 </div>
 
-<!-- THANH TOÁN -->
 <div id="paymentModal" class="modal hidden">
  <div class="modalbox">
-  <button onclick="document.getElementById('paymentModal').classList.add('hidden')">ĐÓNG ✕</button>
+  <button onclick="closePayment()">ĐÓNG ✕</button>
   <h2>THANH TOÁN ZALOPAY</h2>
   <p id="paymentInfo"></p>
-  <img src="zalopay-qr.jpg" style="width:100%" alt="QR ZaloPay">
+  <img src="zalopay-qr.jpg" alt="QR ZaloPay">
   <p>Liên hệ shop để xác nhận thanh toán.</p>
  </div>
 </div>
@@ -341,6 +358,7 @@ function go(id){
  if(id==="purchases")loadPurchases();
  if(id==="serviceHistory")loadServiceHistory();
  if(id==="admin")loadAdmin();
+
  window.scrollTo(0,0);
 }
 
@@ -350,6 +368,10 @@ function closeNotice(){
 function closeDetail(){
  document.getElementById("detailModal").classList.add("hidden");
 }
+function closePayment(){
+ document.getElementById("paymentModal").classList.add("hidden");
+}
+
 function requireLogin(){
  if(!currentUser){
   toast("Bạn cần đăng nhập trước!");
@@ -357,6 +379,10 @@ function requireLogin(){
   return false;
  }
  return true;
+}
+
+function isAdmin(){
+ return !!currentUser && currentUser.uid===ADMIN_UID;
 }
 
 // ĐĂNG KÝ
@@ -377,6 +403,7 @@ async function register(){
 async function login(){
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
+ if(!email||!password){toast("Nhập email và mật khẩu!");return}
  try{
   await auth.signInWithEmailAndPassword(email,password);
   toast("Đăng nhập thành công!");
@@ -401,9 +428,19 @@ async function logout(){
 
 auth.onAuthStateChanged(user=>{
  currentUser=user;
+
  document.getElementById("authArea").classList.toggle("hidden",!!user);
  document.getElementById("loggedArea").classList.toggle("hidden",!user);
  document.getElementById("myEmail").textContent=user?.email||"";
+
+ document.getElementById("adminMenu").classList.toggle("hidden",!isAdmin());
+
+ document.getElementById("accountRole").textContent=
+  isAdmin()?"👑 ADMIN SHOP":"Khách hàng";
+
+ if(document.getElementById("admin").classList.contains("hidden")===false){
+  loadAdmin();
+ }
 });
 
 // SẢN PHẨM
@@ -413,35 +450,41 @@ async function loadProducts(category){
  try{
   const snap=await db.collection("products").where("category","==",category).get();
   productsCache=snap.docs.map(d=>({id:d.id,...d.data()}));
+
   if(!productsCache.length){
    box.innerHTML="<p>Danh mục chưa có sản phẩm.</p>";
    return;
   }
+
   box.innerHTML=productsCache.map(p=>`
    <div class="product">
-    ${p.image?`<img src="${safe(p.image)}">`:""}
+    ${p.image?`<img src="${safe(p.image)}" alt="Ảnh sản phẩm">`:""}
     <h3>${safe(p.name)}</h3>
     <p>${safe(p.description||"")}</p>
     <p class="price">${money(p.price)}</p>
-    <p><span class="green">Còn: ${Number(p.available||0)}</span></p>
-    <p><span class="red">Đã bán: ${Number(p.sold||0)}</span></p>
+    <p class="green">Còn: ${Number(p.available||0)}</p>
+    <p class="red">Đã bán: ${Number(p.sold||0)}</p>
     <button onclick="showDetail('${p.id}')">XEM CHI TIẾT</button>
    </div>
   `).join("");
- }catch(e){box.innerHTML="Không tải được sản phẩm. Kiểm tra Firestore Rules."}
+ }catch(e){
+  box.innerHTML="Không tải được sản phẩm. Kiểm tra Firestore Rules.";
+ }
 }
 
 function showDetail(id){
  const p=productsCache.find(x=>x.id===id);
  if(!p)return;
+
  document.getElementById("detailContent").innerHTML=`
   <h2>${safe(p.name)}</h2>
-  ${p.image?`<img src="${safe(p.image)}">`:""}
+  ${p.image?`<img src="${safe(p.image)}" alt="Ảnh sản phẩm">`:""}
   <p>${safe(p.description||"")}</p>
   <h3>${money(p.price)}</h3>
   <p>Còn: ${Number(p.available||0)} | Đã bán: ${Number(p.sold||0)}</p>
   <button onclick="buyProduct('${p.id}')">MUA NGAY</button>
  `;
+
  document.getElementById("detailModal").classList.remove("hidden");
 }
 
@@ -449,10 +492,12 @@ function showDetail(id){
 async function buyProduct(id){
  if(!requireLogin())return;
  const p=productsCache.find(x=>x.id===id);
+
  if(!p||Number(p.available||0)<=0){
   toast("Sản phẩm đã hết!");
   return;
  }
+
  try{
   const ref=await db.collection("purchaseOrders").add({
    uid:currentUser.uid,
@@ -463,9 +508,12 @@ async function buyProduct(id){
    status:"Chờ thanh toán",
    createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
+
   closeDetail();
+
   document.getElementById("paymentInfo").textContent=
    "Đơn hàng: "+p.name+" - "+money(p.price)+" | Mã: "+ref.id;
+
   document.getElementById("paymentModal").classList.remove("hidden");
  }catch(e){toast(e.message)}
 }
@@ -473,23 +521,30 @@ async function buyProduct(id){
 // ĐẶT DỊCH VỤ
 async function sendService(){
  if(!requireLogin())return;
+
  const service=document.getElementById("serviceType").value;
  const gameAccount=document.getElementById("gameAccount").value.trim();
  const contact=document.getElementById("contact").value.trim();
+ const note=document.getElementById("serviceNote").value.trim();
+
  if(!gameAccount||!contact){
   toast("Nhập tên game và thông tin liên hệ!");
   return;
  }
+
  try{
   await db.collection("serviceOrders").add({
-   uid:currentUser.uid,email:currentUser.email,
-   service,gameAccount,contact,
+   uid:currentUser.uid,
+   email:currentUser.email,
+   service,gameAccount,contact,note,
    status:"Đang xử lý",
    createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
+
   toast("Đã gửi đơn dịch vụ!");
   document.getElementById("gameAccount").value="";
   document.getElementById("contact").value="";
+  document.getElementById("serviceNote").value="";
  }catch(e){toast(e.message)}
 }
 
@@ -498,14 +553,18 @@ async function loadTransactions(){
  if(!requireLogin())return;
  const box=document.getElementById("transactionList");
  box.innerHTML="Đang tải...";
+
  try{
   const snap=await db.collection("transactions").where("uid","==",currentUser.uid).get();
+
   box.innerHTML=snap.empty?"Chưa có giao dịch.":snap.docs.map(d=>{
    const x=d.data();
-   return `<div class="item"><b>${money(x.amount)}</b>
-   <p>${safe(x.note||"Nạp tiền")}</p>
-   <p>${dateText(x.createdAt)}</p>
-   <p>${safe(x.status)}</p></div>`;
+   return `<div class="item">
+    <b>${money(x.amount)}</b>
+    <p>${safe(x.note||"Nạp tiền")}</p>
+    <p>${dateText(x.createdAt)}</p>
+    <p>${safe(x.status)}</p>
+   </div>`;
   }).join("");
  }catch(e){box.innerHTML="Không tải được lịch sử."}
 }
@@ -515,13 +574,18 @@ async function loadPurchases(){
  if(!requireLogin())return;
  const box=document.getElementById("purchaseList");
  box.innerHTML="Đang tải...";
+
  try{
   const snap=await db.collection("purchaseOrders").where("uid","==",currentUser.uid).get();
+
   box.innerHTML=snap.empty?"Chưa có đơn mua.":snap.docs.map(d=>{
    const x=d.data();
-   return `<div class="item"><b>${safe(x.productName)}</b>
-   <p>${money(x.price)}</p><p>${dateText(x.createdAt)}</p>
-   <p>${safe(x.status)}</p></div>`;
+   return `<div class="item">
+    <b>${safe(x.productName)}</b>
+    <p>${money(x.price)}</p>
+    <p>${dateText(x.createdAt)}</p>
+    <p>${safe(x.status)}</p>
+   </div>`;
   }).join("");
  }catch(e){box.innerHTML="Không tải được lịch sử."}
 }
@@ -531,13 +595,19 @@ async function loadServiceHistory(){
  if(!requireLogin())return;
  const box=document.getElementById("serviceList");
  box.innerHTML="Đang tải...";
+
  try{
   const snap=await db.collection("serviceOrders").where("uid","==",currentUser.uid).get();
+
   box.innerHTML=snap.empty?"Chưa có đơn dịch vụ.":snap.docs.map(d=>{
    const x=d.data();
-   return `<div class="item"><b>${safe(x.service)}</b>
-   <p>Tài khoản game: ${safe(x.gameAccount)}</p>
-   <p>${dateText(x.createdAt)}</p><p>${safe(x.status)}</p></div>`;
+   return `<div class="item">
+    <b>${safe(x.service)}</b>
+    <p>Tài khoản game: ${safe(x.gameAccount)}</p>
+    <p>Ghi chú: ${safe(x.note||"Không có")}</p>
+    <p>${dateText(x.createdAt)}</p>
+    <p>${safe(x.status)}</p>
+   </div>`;
   }).join("");
  }catch(e){box.innerHTML="Không tải được đơn dịch vụ."}
 }
@@ -546,15 +616,21 @@ async function loadServiceHistory(){
 async function loadTopups(){
  try{
   const snap=await db.collection("topups").get();
+
   const rows=snap.docs.map(d=>d.data())
-   .sort((a,b)=>Number(b.amount||0)-Number(a.amount||0)).slice(0,10);
+   .sort((a,b)=>Number(b.amount||0)-Number(a.amount||0))
+   .slice(0,10);
+
   const html=rows.map((x,i)=>`
    <div class="toprow">
     <span>${["🥇","🥈","🥉"][i]||"🏅"} ${i+1}. ${safe(x.email||"Khách hàng")}</span>
     <b>${money(x.amount)}</b>
-   </div>`).join("")||"Chưa có dữ liệu TOP NẠP.";
+   </div>
+  `).join("")||"Chưa có dữ liệu TOP NẠP.";
+
   document.getElementById("topList").innerHTML=html;
   document.getElementById("homeTop").innerHTML=html;
+
  }catch(e){
   document.getElementById("topList").textContent="Không tải được TOP NẠP.";
   document.getElementById("homeTop").textContent="Không tải được TOP NẠP.";
@@ -562,12 +638,9 @@ async function loadTopups(){
 }
 
 // QUẢN TRỊ
-function isAdmin(){
- return currentUser&&currentUser.uid===ADMIN_UID;
-}
-
 async function addProduct(){
  if(!isAdmin()){toast("Không có quyền quản trị!");return}
+
  const name=document.getElementById("pName").value.trim();
  const price=Number(document.getElementById("pPrice").value);
  const category=document.getElementById("pCategory").value;
@@ -575,13 +648,28 @@ async function addProduct(){
  const available=Number(document.getElementById("pAvailable").value);
  const sold=Number(document.getElementById("pSold").value);
  const description=document.getElementById("pDescription").value.trim();
- if(!name||price<0){toast("Kiểm tra tên và giá!");return}
+
+ if(!name||!Number.isFinite(price)||price<0||
+    !Number.isInteger(available)||available<0||
+    !Number.isInteger(sold)||sold<0){
+  toast("Kiểm tra thông tin sản phẩm!");
+  return;
+ }
+
  try{
   await db.collection("products").add({
    name,price,category,image,available,sold,description,
    createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
+
   toast("Đã thêm sản phẩm!");
+  document.getElementById("pName").value="";
+  document.getElementById("pPrice").value="";
+  document.getElementById("pImage").value="";
+  document.getElementById("pAvailable").value="";
+  document.getElementById("pSold").value="";
+  document.getElementById("pDescription").value="";
+
   loadProducts(category);
   loadAdminProducts();
  }catch(e){toast(e.message)}
@@ -589,24 +677,34 @@ async function addProduct(){
 
 async function addTopup(){
  if(!isAdmin()){toast("Không có quyền!");return}
+
  const email=document.getElementById("topEmail").value.trim();
  const amount=Number(document.getElementById("topAmount").value);
+
  if(!email||amount<=0){toast("Nhập email và số tiền hợp lệ!");return}
+
  try{
   await db.collection("topups").add({
    email,amount,
    createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
+
   toast("Đã thêm TOP NẠP!");
+  document.getElementById("topEmail").value="";
+  document.getElementById("topAmount").value="";
   loadTopups();
  }catch(e){toast(e.message)}
 }
 
 async function loadAdmin(){
- if(!isAdmin()){
-  document.getElementById("admin").innerHTML="<h2>Bạn không có quyền quản trị.</h2>";
-  return;
- }
+ const denied=document.getElementById("adminDenied");
+ const panel=document.getElementById("adminPanel");
+
+ denied.classList.toggle("hidden",isAdmin());
+ panel.classList.toggle("hidden",!isAdmin());
+
+ if(!isAdmin())return;
+
  loadAdminProducts();
  loadAdminOrders("serviceOrders","adminServices");
  loadAdminOrders("purchaseOrders","adminPurchases");
@@ -614,31 +712,43 @@ async function loadAdmin(){
 }
 
 async function loadAdminProducts(){
+ if(!isAdmin())return;
  const box=document.getElementById("adminProducts");
+
  try{
   const snap=await db.collection("products").get();
+
   box.innerHTML=snap.docs.map(d=>{
    const p=d.data();
+
    return `<div class="item">
     <b>${safe(p.name)}</b>
+    <p>Giá: ${money(p.price)}</p>
     <p>Còn: ${p.available||0} | Đã bán: ${p.sold||0}</p>
     <button class="small" onclick="editStock('${d.id}',${Number(p.available||0)},${Number(p.sold||0)})">SỬA SỐ LƯỢNG</button>
     <button class="small" onclick="deleteProduct('${d.id}')">XÓA</button>
    </div>`;
   }).join("")||"Chưa có sản phẩm.";
+
  }catch(e){box.textContent="Không tải được sản phẩm."}
 }
 
 async function editStock(id,available,sold){
  if(!isAdmin())return;
+
  const a=prompt("Số lượng còn:",available);
  if(a===null)return;
+
  const s=prompt("Số đã bán:",sold);
  if(s===null)return;
+
  const av=Number(a),sl=Number(s);
+
  if(!Number.isInteger(av)||av<0||!Number.isInteger(sl)||sl<0){
-  toast("Số lượng không hợp lệ!");return;
+  toast("Số lượng không hợp lệ!");
+  return;
  }
+
  try{
   await db.collection("products").doc(id).update({available:av,sold:sl});
   toast("Đã cập nhật!");
@@ -648,6 +758,7 @@ async function editStock(id,available,sold){
 
 async function deleteProduct(id){
  if(!isAdmin()||!confirm("Bạn muốn xóa sản phẩm này?"))return;
+
  try{
   await db.collection("products").doc(id).delete();
   toast("Đã xóa!");
@@ -656,11 +767,16 @@ async function deleteProduct(id){
 }
 
 async function loadAdminOrders(collectionId,targetId){
+ if(!isAdmin())return;
+
  const box=document.getElementById(targetId);
+
  try{
   const snap=await db.collection(collectionId).get();
+
   box.innerHTML=snap.docs.map(d=>{
    const x=d.data();
+
    return `<div class="item">
     <b>${safe(x.email||"Khách hàng")}</b>
     <p>${safe(x.service||x.productName||x.note||"Giao dịch")}</p>
@@ -675,15 +791,18 @@ async function loadAdminOrders(collectionId,targetId){
      <option>Hoàn thành</option>
      <option>Đã hủy</option>
     </select>
-    <button class="small" onclick="updateStatus('${collectionId}','${d.id}')">CẬP NHẬT</button>
+    <button onclick="updateStatus('${collectionId}','${d.id}')">CẬP NHẬT</button>
    </div>`;
   }).join("")||"Chưa có dữ liệu.";
+
  }catch(e){box.textContent="Không tải được dữ liệu."}
 }
 
 async function updateStatus(collectionId,id){
  if(!isAdmin())return;
+
  const status=document.getElementById("status_"+id).value;
+
  try{
   await db.collection(collectionId).doc(id).update({status});
   toast("Đã cập nhật trạng thái!");
@@ -692,7 +811,6 @@ async function updateStatus(collectionId,id){
 }
 
 // KHỞI ĐỘNG
-loadProducts("vip");
 loadTopups();
 </script>
 </body>
