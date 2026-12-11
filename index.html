@@ -280,28 +280,34 @@ db.collection("products").orderBy("createdAt","desc").onSnapshot(snapshot => {
     <button onclick="document.getElementById('welcomePopup').remove()" style="background:#1677ed;color:white;border:0;border-radius:10px;padding:12px 25px;font-weight:bold">ĐÃ HIỂU</button>
   </div>
 </div>
-<h2 class="topup-title">🔥 TOP NẠP THÁNG 12 🔥</h2>
 
-<style>
-.topup-title {
-  text-align: center;
-  font-size: 25px;
-  font-weight: 900;
-  color: #fff;
-  text-shadow: 0 0 8px #00aaff, 0 0 18px #007bff;
-  animation: glowTitle 1.8s ease-in-out infinite alternate;
-}
-@keyframes glowTitle {
-  from {
-    text-shadow: 0 0 8px #00aaff;
-    transform: scale(1);
-  }
-  to {
-    text-shadow: 0 0 18px #00c8ff, 0 0 30px #006eff;
-    transform: scale(1.04);
-  }
-}
-</style>
+<section style="background:#101d35;border:1px solid #3995ff;border-radius:15px;padding:20px;margin:20px;color:white">
+  <h2 class="topup-title">🔥 TOP NẠP THÁNG 12 🔥</h2>
+
+  <style>
+    .topup-title {
+      text-align:center;
+      font-size:25px;
+      font-weight:900;
+      color:white;
+      text-shadow:0 0 10px #00aaff;
+      animation:glowTitle 1.5s infinite alternate;
+    }
+    @keyframes glowTitle {
+      to { text-shadow:0 0 25px #00eaff,0 0 35px #006eff; transform:scale(1.04); }
+    }
+  </style>
+
+  <div id="topupList">Đang tải TOP NẠP...</div>
+
+  <div id="topupAdmin" style="display:none;margin-top:20px">
+    <h3>⚙️ QUẢN LÝ TOP NẠP</h3>
+    <input id="topupName" placeholder="Tên khách hàng" style="padding:12px;width:90%;margin:5px">
+    <input id="topupAmount" type="number" placeholder="Tổng tiền nạp (VNĐ)" style="padding:12px;width:90%;margin:5px">
+    <button onclick="addTopup()" style="padding:12px;background:#1677ed;color:white;border:0;border-radius:8px">THÊM TOP NẠP</button>
+  </div>
+</section>
+
 <script>
 const ADMIN_TOPUP_UID = "Gz4WdBcfIpfw8xxb28fqBa9Wlpc2";
 
@@ -313,27 +319,26 @@ auth.onAuthStateChanged(user => {
   }
 });
 
-db.collection("topups")
-  .orderBy("amount", "desc")
-  .onSnapshot(snapshot => {
-    const list = document.getElementById("topupList");
-    if (!list) return;
+db.collection("topups").orderBy("amount", "desc").onSnapshot(snapshot => {
+  const list = document.getElementById("topupList");
+  if (!list) return;
 
-    if (snapshot.empty) {
-      list.innerHTML = "Chưa có dữ liệu TOP NẠP.";
-      return;
-    }
+  if (snapshot.empty) {
+    list.innerHTML = "Chưa có dữ liệu TOP NẠP.";
+    return;
+  }
 
-    list.innerHTML = snapshot.docs.map((doc, index) => {
-      const data = doc.data();
-      const medals = ["🥇", "🥈", "🥉"];
-      return `
-        <div style="padding:12px;margin:8px 0;background:#172b48;border-radius:10px;display:flex;justify-content:space-between;color:white">
-          <span>${medals[index] || "🏅"} ${data.name}</span>
-          <strong style="color:#55dfff">${Number(data.amount).toLocaleString("vi-VN")}đ</strong>
-        </div>`;
-    }).join("");
-  });
+  const medals = ["🥇 TOP 1", "🥈 TOP 2", "🥉 TOP 3"];
+
+  list.innerHTML = snapshot.docs.map((doc, index) => {
+    const data = doc.data();
+    return `
+      <div style="padding:13px;margin:9px 0;background:#172b48;border-radius:10px;display:flex;justify-content:space-between;gap:8px;color:white">
+        <span>${medals[index] || "🏅"} - ${data.name}</span>
+        <strong style="color:#55dfff">${Number(data.amount).toLocaleString("vi-VN")}đ</strong>
+      </div>`;
+  }).join("");
+});
 
 window.addTopup = async function() {
   if (!currentUser || currentUser.uid !== ADMIN_TOPUP_UID) {
@@ -345,17 +350,16 @@ window.addTopup = async function() {
   const amount = Number(document.getElementById("topupAmount").value);
 
   if (!name || !Number.isFinite(amount) || amount <= 0) {
-    alert("Hãy nhập tên và số tiền hợp lệ!");
+    alert("Nhập tên và số tiền hợp lệ!");
     return;
   }
 
   try {
     await db.collection("topups").add({
-      name: name,
-      amount: amount,
+      name,
+      amount,
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
-
     document.getElementById("topupName").value = "";
     document.getElementById("topupAmount").value = "";
     alert("Đã thêm TOP NẠP!");
@@ -363,7 +367,8 @@ window.addTopup = async function() {
     alert("Lỗi: " + error.message);
   }
 };
-    </script>
+</script>
+
 <section style="background:#101d35;border:1px solid #00aaff;border-radius:15px;padding:20px;margin:20px;color:white;text-align:center">
   <h2 style="color:#00d9ff">💳 THANH TOÁN ZALOPAY</h2>
   <p>Quét mã QR bên dưới để chuyển khoản</p>
