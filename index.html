@@ -1,528 +1,208 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d18">
 <title>SHOPMINHTHESPIKE</title>
-<style>
-:root{--bg:#080d18;--panel:#111b2e;--panel2:#0c1526;--line:#263b5d;--blue:#1677ed;--cyan:#49a5ff;--muted:#9db3d4;--white:#f4f8ff;--red:#ff7777}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#102342 0,#080d18 55%);color:var(--white);font:15px Arial,sans-serif;min-height:100vh}
-header{position:sticky;top:0;z-index:5;background:#080d18ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.wrap{max-width:1100px;margin:auto;padding:15px 18px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-weight:900;letter-spacing:.5px;color:var(--cyan);font-size:22px}
-.nav{display:flex;gap:8px;flex-wrap:wrap}
-button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:white;font-weight:700;cursor:pointer}
-button.secondary,.btn.secondary{background:#243955}
-button.danger{background:#963c50}
-button:disabled{opacity:.55;cursor:wait}
-main{max-width:1100px;margin:auto;padding:24px 18px 60px}
-.hero{padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,#142b4c,#101a2c 70%);margin-bottom:22px}
-.kicker{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px}
-.hero h1{font-size:clamp(28px,6vw,48px);margin:10px 0}
-.muted{color:var(--muted);line-height:1.55}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.between{justify-content:space-between}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:15px}
-.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}
-.product-art{height:125px;border-radius:12px;background:linear-gradient(135deg,#173b68,#0b1424);display:grid;place-items:center;font-size:40px;margin-bottom:13px}
-h2{font-size:22px;margin:0 0 14px}
-h3{margin:5px 0 8px}
-.price{font-size:20px;color:#67b5ff;font-weight:900;margin:12px 0}
-input,textarea,select{width:100%;padding:12px;margin:6px 0 12px;background:#091323;border:1px solid #344761;border-radius:9px;color:white;font:inherit}
-textarea{min-height:85px;resize:vertical}
-label{font-size:13px;color:var(--muted)}
-.hidden{display:none!important}
-.status{min-height:22px;color:var(--red);font-size:13px}
-.pill{font-size:11px;padding:5px 8px;border-radius:20px;background:#18385e;color:#9fd0ff}
-.modal{max-width:440px;margin:30px auto}
-.modal h2{text-align:center}
-.tabs{display:flex;gap:8px;margin-bottom:12px}
-.tabs button{flex:1}
-footer{text-align:center;color:#7489a9;padding:28px 15px;font-size:12px}
-small{color:var(--muted)}
-.adminbox{border:1px solid #376ba8;background:#0d1e35;border-radius:14px;padding:16px;margin:20px 0}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.actions button{flex:1}
-.topup-box{background:linear-gradient(145deg,#172d4c,#101d35);border:1px solid #3995ff;border-radius:17px;padding:20px;margin-bottom:22px;color:white;overflow:hidden}
-.topup-title{text-align:center;font-size:25px;font-weight:900;color:white;text-shadow:0 0 10px #00aaff;animation:glowTitle 1.5s infinite alternate}
-@keyframes glowTitle{to{text-shadow:0 0 25px #00eaff,0 0 35px #006eff;transform:scale(1.025)}}
-.topup-row{padding:13px;margin:9px 0;background:#172b48;border-radius:10px;display:flex;justify-content:space-between;gap:8px;color:white}
-.wood-board{margin:22px 0 26px;padding:22px;border:8px ridge #8b5529;border-radius:12px;background:repeating-linear-gradient(0deg,#70421f 0,#70421f 12px,#80502a 13px,#80502a 25px);box-shadow:0 8px 20px #0008, inset 0 0 20px #2c1709;color:#fff3d7}
-.wood-board h2{text-align:center;color:#ffe0a0;text-shadow:2px 2px 3px #3b1c08}
-.wood-board ul{margin:0;padding-left:23px;line-height:1.9;font-weight:bold}
-.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;margin:20px 0}
-.menu-toggle{width:42px;height:42px;padding:0;font-size:24px;line-height:1;background:#1a2d49;border:1px solid #3a5c84;border-radius:10px}
-.menu-drawer{position:fixed;top:76px;right:12px;z-index:30;width:min(285px,calc(100vw - 24px));background:#101d32;border:1px solid #3d6592;border-radius:14px;padding:13px;box-shadow:0 12px 35px #000b}
-.menu-drawer h3{text-align:center;color:#72bdff;margin:2px 0 12px}
-.menu-drawer .menu-link{display:block;width:100%;text-align:left;margin:7px 0;background:#1a2d49;padding:11px 10px;font-size:13px}
-.menu-drawer .menu-link:hover{background:#24466f}
-.menu-box{background:#101d32;border:1px solid #315078;border-radius:14px;padding:13px;position:sticky;top:88px}
-.menu-box h3{text-align:center;color:#72bdff;margin:2px 0 12px}
-.menu-link{display:block;width:100%;text-align:left;margin:7px 0;background:#1a2d49;padding:11px 10px;font-size:13px}
-.menu-link:hover{background:#24466f}
-.service-section{background:linear-gradient(145deg,#142b49,#101a2b);border:1px solid #376ba8;border-radius:17px;padding:18px;margin-bottom:22px}
-.service-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}
-.service-option{background:#0d1a2d;border:1px solid #35577e;border-radius:13px;padding:16px;text-align:center;min-height:115px}
-.service-option button{width:100%;margin-top:10px}
-.service-option.selected{border:2px solid #4aaaff;background:#122b49;box-shadow:0 0 14px #1677ed55}
-.service-form{background:#0d192b;border:1px solid #2d496b;border-radius:13px;padding:16px;margin-top:15px}
-.service-form h3{color:#79bdff}
-.service-note{font-size:12px;color:#ffda8b;line-height:1.5}
-#topupAdmin{margin-top:18px;padding-top:15px;border-top:1px solid #345477}
-@media(max-width:650px){
- .wrap,main{padding-left:13px;padding-right:13px}
- .hero{padding:20px}
- .top{align-items:flex-start;flex-direction:column}
- .nav{width:100%}.nav button{flex:1}
- .layout{grid-template-columns:1fr}
+/* POPUP THÔNG BÁO */
+.notice-overlay{
+ position:fixed;inset:0;background:#000c;
+ display:flex;align-items:center;justify-content:center;
+ padding:18px;z-index:100;
 }
+.notice-box{
+ width:100%;max-width:420px;
+ background:linear-gradient(145deg,#182943,#090f1c);
+ border:2px solid #f5c64a;border-radius:17px;
+ padding:23px;text-align:center;
+ box-shadow:0 0 30px #e9b83d66;
+ animation:noticeIn .45s ease-out;
+}
+.notice-icon{font-size:42px;margin-bottom:8px}
+.notice-box h2{color:#ffd15b;margin:8px 0 15px}
+.notice-box p{color:#e0e7f1;line-height:1.7;font-size:14px}
+.notice-box button{width:100%;margin-top:12px}
+@keyframes noticeIn{
+ from{opacity:0;transform:translateY(25px) scale(.94)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* TOP NẠP NỔI BẬT */
+.topbox{
+ background:linear-gradient(135deg,#192944,#101725,#302512);
+ border:1px solid #d9a936;
+ box-shadow:0 0 17px #e9b83d33;
+ overflow:hidden;
+ position:relative;
+}
+.topbox h3{text-align:center;color:#ffd45c}
+.toprow{
+ padding:14px 10px;
+ border-bottom:1px solid #ffffff18;
+ border-radius:7px;
+}
+.toprow:nth-child(2){background:#f5c64a13}
+.toprow:nth-child(3){background:#b9c5d512}
+.toprow:nth-child(4){background:#c9894212}
+.toprow b{color:#ffd15b}
+.toprow:first-child{font-weight:bold}
+.toprow span{font-weight:bold}
+.toprow .rank{
+ display:inline-block;
+ margin-right:7px;
+ font-size:20px;
+}
+@keyframes topGlow{
+ 0%{box-shadow:0 0 5px #e9b83d22}
+ 50%{box-shadow:0 0 20px #e9b83d66}
+ 100%{box-shadow:0 0 5px #e9b83d22}
+}
+.topbox{animation:topGlow 2s ease-in-out 3}
+@keyframes medalMove{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-4px)}
+}
+.rank{animation:medalMove 1s ease-in-out 3}
+
+@media(prefers-reduced-motion:reduce){
+ .notice-box,.topbox,.rank{animation:none!important}
+}
+ <style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d16;color:#fff;font-family:Arial,sans-serif}
+header{height:65px;background:#101725;border-bottom:1px solid #263246;display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:5}
+.logo{font-weight:900;color:#f7c64b;font-size:19px}
+.menu-btn{background:#202b3d;color:white;border:1px solid #39465b;padding:10px 13px;border-radius:8px}
+nav{display:none;background:#111b2b;padding:12px;position:sticky;top:65px;z-index:4}
+nav button{display:block;width:100%;text-align:left;background:none;color:white;border:0;padding:13px;border-bottom:1px solid #29364a}
+.wrap{max-width:1050px;margin:auto;padding:14px}
+.hero{background:linear-gradient(120deg,#17243a,#0b111d);border:1px solid #34435b;border-radius:13px;padding:24px 17px;margin:12px 0}
+.hero h1{color:#f5c84c;font-size:25px;margin:0 0 10px}
+.hero p{color:#c3ccda;line-height:1.6}
+.btn{background:#f2bd42;color:#171717;font-weight:bold;border:0;border-radius:7px;padding:11px 16px}
+.title{font-size:19px;color:#f4c64d;border-left:4px solid #e8b63c;padding-left:10px;margin:25px 0 14px}
+.topbox,.panel,.product{background:#121c2c;border:1px solid #293a53;border-radius:11px;padding:15px;margin-bottom:12px}
+.toprow{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #29364a}
+.gold{color:#f5c64a}
+.green{color:#39dc83}
+.red{color:#ff6868}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.categories button{background:#17243a;border:1px solid #354660;color:#fff;border-radius:8px;padding:13px 5px;font-size:12px}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product img{width:100%;height:125px;object-fit:cover;border-radius:7px;background:#202b3c}
+.product h3{font-size:15px}
+.product p{font-size:13px;color:#b6c1d0}
+.product .price{color:#ffd05b;font-weight:bold;font-size:17px}
+.product button{width:100%;margin-top:7px}
+input,select,textarea{width:100%;padding:12px;margin:7px 0;background:#0b1422;color:white;border:1px solid #354660;border-radius:7px}
+footer{text-align:center;color:#8996a8;padding:25px}
+@media(min-width:700px){.products{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
-<header><div class="wrap top">
-  <div class="brand">◆ SHOPMINHTHESPIKE</div>
-  <div class="nav">
-    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Mở menu" aria-expanded="false">☰</button>
-    <button class="secondary" id="homeBtn">Cửa hàng</button>
-    <button id="authBtn">Đăng nhập</button>
-    <button class="secondary hidden" id="logoutBtn">Đăng xuất</button>
-  </div>
-</div></header>
-
-<div id="menuDrawer" class="menu-drawer hidden">
-  <h3>☰ MENU</h3>
-  <button class="menu-link" type="button" onclick="goTo('shopSection')">Mua Tài Khoản</button>
-  <button class="menu-link" type="button" onclick="goTo('accountPanel')">Lịch Sử Mua Nick ›</button>
-  <button class="menu-link" type="button" onclick="goTo('serviceSection')">Đơn Dịch Vụ Khác ›</button>
-  <button class="menu-link" type="button" onclick="goTo('accountPanel')">Lịch Sử Giao Dịch</button>
-  <button class="menu-link" type="button" onclick="goTo('paymentSection')">Nạp Tiền Tài Khoản</button>
-  <button class="menu-link" type="button" onclick="goTo('paymentSection')">Thẻ Cào</button>
-  <button class="menu-link" type="button" onclick="goTo('paymentSection')">Ngân Hàng</button>
-  <button class="menu-link" type="button" onclick="goTo('accountPanel')">Thông Tin Tài Khoản</button>
-</div>
-
-<main>
-  <section class="hero">
-    <div class="kicker">SHOP ACC THE SPIKE CROSS</div>
-    <h1>SHOPMINHTHESPIKE</h1>
-    <p class="muted">SHOP ACC GAME THE SPIKE CROSS. NẾU CÓ LỖI HÃY LIÊN HỆ ADMIN.</p>
-    <div class="row"><span class="pill">Liên hệ hỗ trợ</span><span class="pill">Zalo 0383511257</span><span class="pill">Phục vụ 24/24</span></div>
-  </section>
-
-  <section class="topup-box" id="topupSection">
-    <h2 class="topup-title">✨ 🔥 TOP NẠP THÁNG 12 🔥 ✨</h2>
-    <div id="topupList" class="muted">Đang tải TOP NẠP...</div>
-    <div id="topupAdmin" class="hidden">
-      <h3>⚙️ QUẢN LÝ TOP NẠP</h3>
-      <label>Tên khách hàng</label>
-      <input id="topupName" maxlength="50" placeholder="Tên khách hàng">
-      <label>Tổng tiền nạp (VNĐ)</label>
-      <input id="topupAmount" type="number" min="1" placeholder="Ví dụ: 100000">
-      <button type="button" onclick="addTopup()">THÊM TOP NẠP</button>
-      <p class="service-note">Chỉ nhập TOP NẠP sau khi Admin đã kiểm tra và xác nhận giao dịch.</p>
-    </div>
-  </section>
-
-  <section class="wood-board">
-    <h2>📜 SHOPMINHTHESPIKE – DỊCH VỤ</h2>
-    <ul>
-      <li>Acc Spike từ thường đến VIP</li>
-      <li>Acc clone Ball + tướng</li>
-      <li>Cày Ball + Vàng (Tặng EXP)</li>
-      <li>Cày Sự Kiện, Giải Đấu (Tặng EXP)</li>
-    </ul>
-  </section>
-
-  <div class="layout">
-    <div>
-      <section id="serviceSection" class="service-section">
-        <h2>🛠️ DỊCH VỤ CÀY THUÊ</h2>
-        <p class="muted">Chọn dịch vụ bạn muốn đặt. Mỗi dịch vụ được trình bày thành thẻ lớn giống khu vực sản phẩm.</p>
-        <div class="service-cards">
-          <article class="service-option" id="serviceCardBall">
-            <div class="product-art">🏐</div>
-            <h3>Cày Ball</h3><span class="pill">Tặng EXP</span>
-            <button type="button" onclick="chooseService('Cày Ball (Tặng EXP)','serviceCardBall')">CHỌN DỊCH VỤ</button>
-          </article>
-          <article class="service-option" id="serviceCardGold">
-            <div class="product-art">🪙</div>
-            <h3>Cày Vàng</h3><span class="pill">Tặng EXP</span>
-            <button type="button" onclick="chooseService('Cày Vàng (Tặng EXP)','serviceCardGold')">CHỌN DỊCH VỤ</button>
-          </article>
-          <article class="service-option" id="serviceCardEvent">
-            <div class="product-art">🏆</div>
-            <h3>Cày Sự Kiện, Giải Đấu</h3><span class="pill">Tặng EXP</span>
-            <button type="button" onclick="chooseService('Cày Sự Kiện, Giải Đấu (Tặng EXP)','serviceCardEvent')">CHỌN DỊCH VỤ</button>
-          </article>
-        </div>
-
-        <form class="service-form" id="serviceForm">
-          <h3>📋 THÔNG TIN ĐẶT DỊCH VỤ</h3>
-          <p id="chosenService" class="pill">Bạn chưa chọn dịch vụ</p>
-          <label for="gameAccount">Tài khoản game</label>
-          <input id="gameAccount" maxlength="80" autocomplete="off" required placeholder="Nhập tài khoản game">
-          <label for="gamePassword">Mật khẩu game</label>
-          <input id="gamePassword" type="password" maxlength="100" autocomplete="off" placeholder="Không nên gửi mật khẩu trên website">
-          <label for="customerContact">Thông tin liên hệ của bạn</label>
-          <input id="customerContact" maxlength="120" required placeholder="Zalo / Facebook / số điện thoại">
-          <p class="service-note">Để bảo vệ tài khoản, website không lưu hoặc gửi mật khẩu game. Bạn không cần nhập mật khẩu vào ô trên; hãy trao đổi cách bàn giao an toàn trực tiếp với Admin sau khi xác nhận đơn.</p>
-          <button type="submit">GỬI YÊU CẦU QUA ZALO</button>
-          <p id="serviceMsg" class="status"></p>
-        </form>
-      </section>
-
-      <section id="authPanel" class="panel modal hidden">
-        <h2 id="authTitle">Đăng nhập</h2>
-        <div class="tabs"><button id="loginTab">Đăng nhập</button><button class="secondary" id="registerTab">Đăng ký</button></div>
-        <form id="authForm">
-          <label>Tên tài khoản (3–24 ký tự: chữ thường, số, dấu . _ -)</label>
-          <input id="username" minlength="3" maxlength="24" autocomplete="username" required placeholder="ten_tai_khoan">
-          <label>Mật khẩu (ít nhất 6 ký tự)</label>
-          <input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="Mật khẩu">
-          <div id="confirmWrap" class="hidden"><label>Nhập lại mật khẩu</label><input id="confirm" type="password" minlength="6" autocomplete="new-password"></div>
-          <button id="authSubmit" type="submit" style="width:100%">ĐĂNG NHẬP</button>
-          <p id="authMsg" class="status"></p>
-        </form>
-        <small>Tên tài khoản được dùng làm tên đăng nhập. Không dùng mật khẩu trùng với tài khoản quan trọng khác.</small>
-      </section>
-
-      <section id="shopSection">
-        <div class="row between"><h2>🛒 DANH MỤC ACC</h2><span id="count" class="muted">Đang tải sản phẩm…</span></div>
-        <div id="products" class="grid"></div>
-        <p id="shopMsg" class="muted"></p>
-      </section>
-
-      <section id="adminSection" class="adminbox hidden">
-        <div class="row between"><h2>⚙ QUẢN LÝ ADMIN</h2><span class="pill">ADMIN</span></div>
-        <p class="muted">Chỉ tài khoản có UID được cấp quyền trong Firestore Rules mới có thể ghi hoặc xóa sản phẩm.</p>
-        <form id="productForm">
-          <input id="productId" type="hidden">
-          <label>Tên sản phẩm</label><input id="pName" maxlength="80" required placeholder="Ví dụ: Tài khoản The Spike Cross">
-          <label>Giá (VNĐ)</label><input id="pPrice" type="number" min="0" step="1000" required placeholder="100000">
-          <label>Mô tả sản phẩm</label><textarea id="pDesc" maxlength="1200" required placeholder="Mô tả rõ nội dung sản phẩm, tình trạng và điều kiện giao dịch"></textarea>
-          <label>Link ảnh sản phẩm (không bắt buộc)</label><input id="pImage" type="url" placeholder="https://...">
-          <label>Thông tin liên hệ (không để mật khẩu game)</label><input id="pContact" maxlength="120" placeholder="Ví dụ: Facebook / Zalo">
-          <div class="actions"><button id="saveProduct" type="submit">ĐĂNG SẢN PHẨM</button><button class="secondary" type="button" id="clearProduct">Làm mới</button></div>
-          <p id="adminMsg" class="status"></p>
-        </form>
-      </section>
-
-      <section id="accountPanel" class="panel hidden">
-        <h2>Thông Tin Tài Khoản</h2>
-        <p id="accountName" class="muted"></p>
-        <p class="muted">Lịch sử mua nick và giao dịch sẽ hiển thị tại đây khi shop tích hợp chức năng ghi nhận đơn hàng.</p>
-      </section>
-    </div>
-  </div>
-
-  <section id="paymentSection" class="panel" style="text-align:center;margin-top:20px">
-    <h2 style="color:#00d9ff">💳 THANH TOÁN ZALOPAY</h2>
-    <p class="muted">Quét mã QR bên dưới để chuyển khoản</p>
-    <img src="zalopay-qr.jpg" alt="QR ZaloPay" style="width:230px;max-width:100%;border-radius:12px;background:white;padding:8px">
-    <p><b>Nội dung chuyển khoản:</b></p>
-    <p style="color:#ffd700">NAP SHOPMINHTHESPIKE</p>
-    <p class="muted">Chuyển xong hãy liên hệ Admin để xác nhận đơn hàng.</p>
-  </section>
-</main>
-
-<footer>SHOPMINHTHESPIKE · Website cá nhân</footer>
-
-<div id="detailModal" class="hidden" style="position:fixed;inset:0;background:#000b;z-index:10;overflow:auto;padding:18px">
- <div class="panel modal" style="margin-top:8vh">
-  <div class="row between"><h2 id="detailName">Sản phẩm</h2><button class="secondary" id="closeDetail">Đóng</button></div>
-  <div id="detailBody" class="muted"></div>
-  <p class="price" id="detailPrice"></p><p id="detailContact" class="muted"></p>
+<header>
+ <div class="logo">SHOPMINHTHESPIKE</div>
+ <button class="menu-btn" onclick="toggleMenu()">☰ MENU</button>
+</header>
+<nav id="menu">
+ <button onclick="go('home')">⌂ Trang chủ</button>
+ <button onclick="go('products')">♙ Danh sách tài khoản</button>
+ <button onclick="go('services')">✦ Dịch vụ</button>
+ <button onclick="go('account')">♙ Tài khoản của tôi</button>
+ <button onclick="go('history')">▤ Lịch sử giao dịch</button>
+ <button onclick="go('top')">★ TOP nạp</button>
+</nav>
+<div class="notice-overlay" id="welcomeNotice">
+ <div class="notice-box">
+  <div class="notice-icon">🎉</div>
+  <h2>THÔNG BÁO</h2>
+  <p><b>CHÀO MỪNG BẠN ĐẾN VỚI SHOPMINHTHESPIKE!</b></p>
+  <p>
+   Shop chuyên bán Acc Game The Spike từ acc thường đến VIP,
+   phù hợp với nhu cầu của mọi người.
+  </p>
+  <p>
+   SHOPMINHTHESPIKE nhận cày Ball + vàng giá siêu rẻ
+   (tặng EXP).
+  </p>
+  <p>Trao đổi liên hệ Zalo: <b class="gold">0383511257</b></p>
+  <button class="btn" onclick="closeNotice()">ĐÃ HIỂU</button>
  </div>
 </div>
+<main class="wrap" id="home">
+ <div class="hero">
+  <h1>SHOPMINHTHESPIKE</h1>
+  <p>HỆ THỐNG MUA BÁN TÀI KHOẢN THE SPIKE CROSS</p>
+  <p>Chuyên cung cấp tài khoản từ thường đến VIP, Clone Ball và dịch vụ cày thuê.</p>
+  <button class="btn" onclick="go('products')">KHÁM PHÁ SHOP</button>
+ </div>
 
-<div id="welcomePopup" style="position:fixed;inset:0;background:#000c;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px">
-  <div style="background:#101d35;border:1px solid #3995ff;border-radius:18px;padding:25px;text-align:center;width:100%;max-width:380px;color:white">
-    <h2 style="color:#55aaff">THÔNG BÁO</h2>
-    <h3>CHÀO MỪNG BẠN ĐẾN VỚI SHOPMINHSPIKE</h3>
-    <p>Shop chuyên bán Acc Game The Spike từ acc thường đến VIP, phù hợp với nhu cầu của mọi người.</p>
-    <p>SHOPMINHSPIKE nhận cày Ball + Vàng giá siêu rẻ (tặng EXP).</p>
-    <p>Trao Đổi Liên Hệ Zalo: <strong>0383511257</strong></p>
-    <button onclick="document.getElementById('welcomePopup').remove()" style="background:#1677ed;color:white;border:0;border-radius:10px;padding:12px 25px;font-weight:bold">ĐÃ HIỂU</button>
-  </div>
-</div>
+ <h2 class="title">🏆 TOP NẠP</h2>
+ <div class="topbox">
+ <h3>🏆 BẢNG VINH DANH TOP NẠP 🏆</h3>
+ <div class="toprow">
+  <span><i class="rank">🥇</i> TOP 1 - Chưa có dữ liệu</span>
+  <b>0đ</b>
+ </div>
+ <div class="toprow">
+  <span><i class="rank">🥈</i> TOP 2 - Chưa có dữ liệu</span>
+  <b>0đ</b>
+ </div>
+ <div class="toprow">
+  <span><i class="rank">🥉</i> TOP 3 - Chưa có dữ liệu</span>
+  <b>0đ</b>
+ </div>
+ </div>
+  <div class="toprow"><span>🥇 Chưa có dữ liệu</span><b class="gold">0đ</b></div>
+  <div class="toprow"><span>🥈 Chưa có dữ liệu</span><b class="gold">0đ</b></div>
+  <div class="toprow"><span>🥉 Chưa có dữ liệu</span><b class="gold">0đ</b></div>
+ </div>
 
-<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+ <h2 class="title" id="products">DANH MỤC SẢN PHẨM</h2>
+ <div class="categories">
+  <button onclick="filter('vip')">ACC THƯỜNG - VIP</button>
+  <button onclick="filter('clone')">CLONE BALL</button>
+  <button onclick="filter('spin')">VÒNG QUAY MAY MẮN</button>
+ </div>
+ <div class="products" id="productList"></div>
+
+ <h2 class="title" id="services">DỊCH VỤ SHOP</h2>
+ <div class="panel">
+  <p>✦ Cày Ball</p>
+  <p>✦ Cày vàng</p>
+  <p>✦ Cày EXP</p>
+  <button class="btn" onclick="go('account')">ĐẶT DỊCH VỤ</button>
+ </div>
+
+ <h2 class="title" id="account">TÀI KHOẢN CỦA TÔI</h2>
+ <div class="panel">
+  <input placeholder="Email đăng nhập">
+  <input type="password" placeholder="Mật khẩu">
+  <button class="btn">ĐĂNG NHẬP</button>
+  <p class="gold">Đăng ký tài khoản | Quên mật khẩu?</p>
+ </div>
+
+ <h2 class="title" id="history">LỊCH SỬ GIAO DỊCH</h2>
+ <div class="panel">Đăng nhập để xem lịch sử giao dịch và đơn hàng.</div>
+</main>
+<footer>SHOPMINHTHESPIKE · 2026</footer>
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyCmWuAMPsitjP1WlLiEjw1sBJqe8OG5oFw",
-  authDomain: "shopminhthespike-38224.firebaseapp.com",
-  projectId: "shopminhthespike-38224",
-  storageBucket: "shopminhthespike-38224.firebasestorage.app",
-  messagingSenderId: "287173634301",
-  appId: "1:287173634301:web:c1ef3d8335910ba4dff694",
-  measurementId: "G-PZ9R2M725D"
-};
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
-auth.languageCode = "vi";
-
-let registerMode = false;
-let currentUser = null;
-let productsCache = [];
-let chosenServiceName = "";
-
-const $ = id => document.getElementById(id);
-const usernamePattern = /^[a-z0-9._-]{3,24}$/;
-const normalizeName = s => s.trim().toLowerCase();
-
-function goTo(id) {
-  const target = $(id);
-  $("menuDrawer").classList.add("hidden");
-  $("menuToggle").setAttribute("aria-expanded","false");
-  if (target) target.scrollIntoView({behavior:"smooth",block:"start"});
+function toggleMenu(){
+ const m=document.getElementById('menu');
+ m.style.display=m.style.display==='block'?'none':'block';
 }
-$("menuToggle").onclick = () => {
-  const opening = $("menuDrawer").classList.contains("hidden");
-  $("menuDrawer").classList.toggle("hidden",!opening);
-  $("menuToggle").setAttribute("aria-expanded",String(opening));
-};
-document.addEventListener("click", event => {
-  if (!$("menuDrawer").contains(event.target) && !$("menuToggle").contains(event.target)) {
-    $("menuDrawer").classList.add("hidden");
-    $("menuToggle").setAttribute("aria-expanded","false");
-  }
-});
-function chooseService(name, cardId) {
-  chosenServiceName = name;
-  $("chosenService").textContent = "Đã chọn: " + name;
-  document.querySelectorAll(".service-option").forEach(el => el.classList.remove("selected"));
-  $(cardId).classList.add("selected");
-  $("serviceMsg").textContent = "";
+function go(id){
+ document.getElementById(id).scrollIntoView({behavior:'smooth'});
+ document.getElementById('menu').style.display='none';
 }
-function internalEmail(name) {
-  const username = normalizeName(name);
-  if (username === "phanvonhatminh1") return "phanvonhatminh1@gmail.com";
-  return username + "@" + firebaseConfig.projectId + ".users.shopminhthespike.invalid";
+function filter(type){
+ document.getElementById('productList').innerHTML=
+ '<div class="product"><h3>Chưa có sản phẩm</h3><p>Danh mục đang được cập nhật.</p></div>';
 }
-function money(n) {
-  return new Intl.NumberFormat("vi-VN").format(Number(n) || 0) + " đ";
-}
-function safeText(s) {
-  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function setAuthMode(reg) {
-  registerMode = reg;
-  $("authTitle").textContent = reg ? "Tạo tài khoản" : "Đăng nhập";
-  $("authSubmit").textContent = reg ? "ĐĂNG KÝ" : "ĐĂNG NHẬP";
-  $("confirmWrap").classList.toggle("hidden", !reg);
-  $("confirm").required = reg;
-  $("loginTab").className = reg ? "secondary" : "";
-  $("registerTab").className = reg ? "" : "secondary";
-  $("authMsg").textContent = "";
-}
-$("loginTab").onclick = () => setAuthMode(false);
-$("registerTab").onclick = () => setAuthMode(true);
-$("authBtn").onclick = () => {$("authPanel").classList.toggle("hidden");window.scrollTo({top:0,behavior:"smooth"});};
-$("homeBtn").onclick = () => window.scrollTo({top:0,behavior:"smooth"});
-$("logoutBtn").onclick = () => auth.signOut();
-$("closeDetail").onclick = () => $("detailModal").classList.add("hidden");
-$("clearProduct").onclick = clearProductForm;
-
-$("serviceForm").onsubmit = e => {
-  e.preventDefault();
-  if (!chosenServiceName) {
-    $("serviceMsg").textContent = "Bạn hãy chọn một dịch vụ trước.";
-    return;
-  }
-  const account = $("gameAccount").value.trim();
-  const contact = $("customerContact").value.trim();
-  if (!account || !contact) {
-    $("serviceMsg").textContent = "Vui lòng nhập tài khoản game và thông tin liên hệ.";
-    return;
-  }
-  // Không đưa mật khẩu vào tin nhắn, không lưu mật khẩu vào website hoặc Firestore.
-  const message = "Xin chào SHOPMINHTHESPIKE, tôi muốn đặt dịch vụ: " + chosenServiceName +
-    ". Tài khoản game: " + account + ". Thông tin liên hệ: " + contact + ".";
-  $("gamePassword").value = "";
-  window.open("https://zalo.me/0383511257?text=" + encodeURIComponent(message), "_blank");
-  $("serviceMsg").textContent = "Đã chuẩn bị yêu cầu. Hãy gửi tin nhắn Zalo để Admin xác nhận.";
-};
-
-$("authForm").onsubmit = async e => {
-  e.preventDefault();
-  const name = normalizeName($("username").value);
-  const pass = $("password").value;
-  if (!usernamePattern.test(name)) {$("authMsg").textContent = "Tên tài khoản không hợp lệ.";return;}
-  if (registerMode && pass !== $("confirm").value) {$("authMsg").textContent = "Mật khẩu nhập lại không khớp.";return;}
-  $("authSubmit").disabled = true;
-  $("authMsg").textContent = "Đang xử lý…";
-  try {
-    const email = internalEmail(name);
-    if (registerMode) {
-      const credential = await auth.createUserWithEmailAndPassword(email,pass);
-      await credential.user.updateProfile({displayName:name});
-    } else {
-      await auth.signInWithEmailAndPassword(email,pass);
-    }
-    $("authMsg").textContent = "";
-    $("authPanel").classList.add("hidden");
-  } catch(err) {
-    const map = {
-      "auth/email-already-in-use":"Tên tài khoản đã được sử dụng.",
-      "auth/invalid-credential":"Tên tài khoản hoặc mật khẩu không đúng.",
-      "auth/weak-password":"Mật khẩu cần ít nhất 6 ký tự.",
-      "auth/too-many-requests":"Thử lại sau một lúc.",
-      "auth/network-request-failed":"Kiểm tra kết nối Internet.",
-      "auth/operation-not-allowed":"Bạn chưa bật Email/Password trong Firebase.",
-      "auth/invalid-api-key":"Firebase API key chưa đúng."
-    };
-    $("authMsg").textContent = map[err.code] || ("Có lỗi: " + err.code);
-  } finally {$("authSubmit").disabled = false;}
-};
-
-function clearProductForm() {
-  $("productForm").reset();
-  $("productId").value = "";
-  $("saveProduct").textContent = "ĐĂNG SẢN PHẨM";
-  $("adminMsg").textContent = "";
-}
-$("productForm").onsubmit = async e => {
-  e.preventDefault();
-  if (!currentUser || currentUser.uid !== window.ADMIN_UID) return;
-  const item = {
-    name:$("pName").value.trim(),
-    price:Number($("pPrice").value),
-    description:$("pDesc").value.trim(),
-    image:$("pImage").value.trim(),
-    contact:$("pContact").value.trim(),
-    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-  };
-  if (!item.name || !item.description || !Number.isFinite(item.price) || item.price < 0) {
-    $("adminMsg").textContent = "Vui lòng kiểm tra tên, giá và mô tả.";return;
-  }
-  $("saveProduct").disabled = true;
-  try {
-    const id = $("productId").value;
-    if (id) await db.collection("products").doc(id).update(item);
-    else await db.collection("products").add({...item,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-    $("adminMsg").textContent = "Đã lưu sản phẩm.";
-    clearProductForm();
-  } catch(err) {
-    $("adminMsg").textContent = "Không thể lưu. Kiểm tra quyền Admin và Firestore Rules.";
-  } finally {$("saveProduct").disabled = false;}
-};
-
-function editProduct(id) {
-  const p = productsCache.find(x => x.id === id);
-  if (!p) return;
-  $("productId").value = id;
-  $("pName").value = p.name || "";
-  $("pPrice").value = p.price || 0;
-  $("pDesc").value = p.description || "";
-  $("pImage").value = p.image || "";
-  $("pContact").value = p.contact || "";
-  $("saveProduct").textContent = "CẬP NHẬT SẢN PHẨM";
-  $("adminMsg").textContent = "Đang sửa: " + p.name;
-  $("adminSection").scrollIntoView({behavior:"smooth"});
-}
-async function deleteProduct(id) {
-  if (!currentUser || currentUser.uid !== window.ADMIN_UID) return;
-  if (!confirm("Bạn chắc chắn muốn xóa sản phẩm này?")) return;
-  try {await db.collection("products").doc(id).delete();}
-  catch(e) {alert("Không thể xóa. Kiểm tra quyền Admin.");}
-}
-function showDetail(id) {
-  const p = productsCache.find(x => x.id === id);
-  if (!p) return;
-  $("detailName").textContent = p.name || "Sản phẩm";
-  $("detailBody").textContent = p.description || "";
-  $("detailPrice").textContent = money(p.price);
-  $("detailContact").textContent = p.contact ? "Liên hệ: " + p.contact : "Liên hệ Admin để biết thêm thông tin.";
-  $("detailModal").classList.remove("hidden");
-}
-function renderProducts() {
-  $("count").textContent = productsCache.length + " sản phẩm";
-  const root = $("products");
-  root.innerHTML = "";
-  if (!productsCache.length) {
-    $("shopMsg").textContent = "Chưa có sản phẩm. Admin có thể đăng sản phẩm sau khi đăng nhập.";
-    return;
-  }
-  $("shopMsg").textContent = "";
-  productsCache.forEach(p => {
-    const card = document.createElement("article");
-    card.className = "card";
-    const image = p.image && /^https:\/\/[^ ]+/i.test(p.image)
-      ? `<img src="${safeText(p.image)}" alt="" style="width:100%;height:125px;object-fit:cover;border-radius:12px;margin-bottom:13px" onerror="this.remove()">`
-      : `<div class="product-art">🏐</div>`;
-    card.innerHTML = `${image}<span class="pill">THE SPIKE CROSS</span><h3>${safeText(p.name)}</h3><p class="muted">${safeText((p.description||"").slice(0,100))}${(p.description||"").length>100?"…":""}</p><div class="price">${money(p.price)}</div><button class="detailBtn" style="width:100%">XEM CHI TIẾT</button><div class="actions adminActions ${currentUser && currentUser.uid===window.ADMIN_UID?"":"hidden"}"><button class="secondary editBtn">Sửa</button><button class="danger deleteBtn">Xóa</button></div>`;
-    card.querySelector(".detailBtn").onclick = () => showDetail(p.id);
-    const edit = card.querySelector(".editBtn");
-    if (edit) edit.onclick = () => editProduct(p.id);
-    const del = card.querySelector(".deleteBtn");
-    if (del) del.onclick = () => deleteProduct(p.id);
-    root.appendChild(card);
-  });
-}
-
-window.ADMIN_UID = "Gz4WdBcfIpfw8xxb28fqBa9Wlpc2";
-auth.onAuthStateChanged(user => {
-  currentUser = user;
-  $("authBtn").classList.toggle("hidden",!!user);
-  $("logoutBtn").classList.toggle("hidden",!user);
-  $("accountPanel").classList.toggle("hidden",!user);
-  $("accountName").textContent = user ? "Đã đăng nhập với tên: " + (user.displayName || (user.email||"").split("@")[0]) : "";
-  const isAdmin = !!(user && user.uid === window.ADMIN_UID);
-  $("adminSection").classList.toggle("hidden",!isAdmin);
-  $("topupAdmin").classList.toggle("hidden",!isAdmin);
-  renderProducts();
-});
-db.collection("products").orderBy("createdAt","desc").onSnapshot(snapshot => {
-  productsCache = snapshot.docs.map(d => ({id:d.id,...d.data()}));
-  renderProducts();
-}, err => {
-  $("shopMsg").textContent = "Chưa tải được sản phẩm. Kiểm tra Firestore đã tạo database và rules.";
-});
-
-db.collection("topups").orderBy("amount","desc").onSnapshot(snapshot => {
-  const list = $("topupList");
-  if (snapshot.empty) {
-    list.textContent = "Chưa có dữ liệu TOP NẠP.";
-    return;
-  }
-  const medals = ["🥇 TOP 1","🥈 TOP 2","🥉 TOP 3"];
-  list.innerHTML = snapshot.docs.map((doc,index) => {
-    const data = doc.data();
-    return `<div class="topup-row"><span>${medals[index] || "🏅"} - ${safeText(data.name)}</span><strong style="color:#55dfff">${Number(data.amount||0).toLocaleString("vi-VN")}đ</strong></div>`;
-  }).join("");
-}, err => {
-  $("topupList").textContent = "Chưa tải được TOP NẠP. Kiểm tra quyền đọc collection topups trong Firestore Rules.";
-});
-
-window.addTopup = async function() {
-  if (!currentUser || currentUser.uid !== window.ADMIN_UID) {
-    alert("Bạn không có quyền Admin!");
-    return;
-  }
-  const name = $("topupName").value.trim();
-  const amount = Number($("topupAmount").value);
-  if (!name || !Number.isFinite(amount) || amount <= 0) {
-    alert("Nhập tên và số tiền hợp lệ!");
-    return;
-  }
-  try {
-    await db.collection("topups").add({
-      name,amount,
-      createdAt:firebase.firestore.FieldValue.serverTimestamp()
-    });
-    $("topupName").value = "";
-    $("topupAmount").value = "";
-    alert("Đã thêm TOP NẠP!");
-  } catch(error) {
-    alert("Không thể thêm TOP NẠP. Kiểm tra Firestore Rules.");
-  }
-};
 </script>
+ function closeNotice(){
+ document.getElementById('welcomeNotice').style.display='none';
+}
 </body>
 </html>
