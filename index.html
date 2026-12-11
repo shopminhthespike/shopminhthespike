@@ -54,6 +54,12 @@ hr{border-color:#2a4263}
 .frozen{color:#8bdcff!important}
 .danger{background:#a93246!important}
 .good{background:#16865a!important}
+.tier{display:inline-block;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:bold;margin:3px}
+.tier-dong{background:#536477;color:white}
+.tier-new{background:linear-gradient(90deg,#9aa9b9,#e5edf5);color:#172538}
+.tier-rich{background:linear-gradient(90deg,#a66b08,#ffdf70);color:#271900}
+.tier-vip{background:linear-gradient(90deg,#6125a8,#e6aaff);color:white;box-shadow:0 0 13px #c66cff}
+.account-name{font-size:20px;font-weight:bold;color:#70d8ff}
 </style>
 </head>
 <body>
@@ -81,7 +87,6 @@ hr{border-color:#2a4263}
 </div>
 
 <main>
-
 <section id="home">
  <div class="hero">
   <span>🎅 SHOP GAME THE SPIKE 🎄</span>
@@ -92,12 +97,10 @@ hr{border-color:#2a4263}
   <button onclick="go('products')">🛒 VÀO CỬA HÀNG</button>
   <button onclick="go('services')">🎮 ĐẶT DỊCH VỤ</button>
  </div>
-
  <div class="panel topbox">
   <h2>🏆 TOP NẠP NỔI BẬT ✨</h2>
   <div id="homeTop">Đang tải...</div>
  </div>
-
  <h2 class="title">🎁 DỊCH VỤ SHOP</h2>
  <div class="grid">
   <div class="card"><h3>⚽ CÀY BALL</h3><p>Nhận cày Ball theo gói.</p><button onclick="go('services')">XEM GÓI</button></div>
@@ -113,14 +116,14 @@ hr{border-color:#2a4263}
   <p>1. Đăng ký hoặc đăng nhập.</p>
   <p>2. Nạp tiền và chờ shop xác nhận.</p>
   <p>3. Chọn tài khoản muốn mua.</p>
-  <p>4. Gửi đơn mua và theo dõi trạng thái trong lịch sử.</p>
-  <p>5. Shop bàn giao thông tin tài khoản sau khi xác nhận đơn.</p>
+  <p>4. Theo dõi đơn hàng trong lịch sử.</p>
+  <p>5. Shop bàn giao thông tin sau khi xác nhận.</p>
   <hr>
   <h3>🎮 Cách đặt dịch vụ</h3>
   <p>1. Chọn gói dịch vụ.</p>
   <p>2. Nhập tên tài khoản game và thông tin liên hệ.</p>
   <p>3. Gửi yêu cầu và theo dõi trạng thái.</p>
-  <p class="muted">Không nhập mật khẩu tài khoản game vào ghi chú công khai.</p>
+  <p class="muted">Không nhập mật khẩu game vào ghi chú công khai.</p>
  </div>
 </section>
 
@@ -152,9 +155,9 @@ hr{border-color:#2a4263}
   <hr>
   <h3>📝 Thông tin đặt dịch vụ</h3>
   <input id="gameUsername" placeholder="Tên tài khoản game">
-  <input id="customerContact" placeholder="Mật Khẩu">
-  <textarea id="serviceNote" placeholder="Thông Tin Liên Hệ Của Bạn Và Ghi Chú"></textarea>
-  <p class="muted">Vui Lòng Ghi Đúng Tk Mk và Đúng Thông tin liên hệ của bạn để khi cày xong admin có thể thông báo cho bạn.</p>
+  <input id="customerContact" placeholder="Số điện thoại hoặc Zalo liên hệ">
+  <textarea id="serviceNote" placeholder="Ghi chú thêm (không nhập mật khẩu game)"></textarea>
+  <p class="muted">Shop sẽ liên hệ qua thông tin bạn cung cấp để xác nhận dịch vụ.</p>
   <button onclick="submitService()">GỬI ĐƠN DỊCH VỤ</button>
  </div>
 </section>
@@ -187,7 +190,6 @@ hr{border-color:#2a4263}
 
 <section id="admin" class="hidden">
  <h2 class="title">⚙️ TRUNG TÂM QUẢN TRỊ</h2>
-
  <div class="panel">
   <h3>➕ Thêm sản phẩm</h3>
   <input id="pName" placeholder="Tên sản phẩm">
@@ -206,23 +208,15 @@ hr{border-color:#2a4263}
  </div>
 
  <div class="panel">
-  <h3>🏆 Quản lý TOP NẠP</h3>
+  <h3>🏆 Quản lý TOP NẠP thủ công</h3>
   <input id="topName" placeholder="Tên người nạp">
   <input id="topAmount" type="number" placeholder="Số tiền nạp">
   <button onclick="addTop()">THÊM TOP NẠP</button>
   <div id="adminTopList"></div>
  </div>
 
- <div class="panel">
-  <h3>📦 Quản lý sản phẩm</h3>
-  <div id="adminProducts">Đang tải...</div>
- </div>
-
- <div class="panel">
-  <h3>👥 QUẢN LÝ THÀNH VIÊN</h3>
-  <div id="adminMembers">Đang tải...</div>
-  <div id="memberHistory"></div>
- </div>
+ <div class="panel"><h3>📦 Quản lý sản phẩm</h3><div id="adminProducts">Đang tải...</div></div>
+ <div class="panel"><h3>👥 QUẢN LÝ THÀNH VIÊN</h3><div id="adminMembers">Đang tải...</div><div id="memberHistory"></div></div>
 
  <div class="panel">
   <h3>💰 CỘNG SỐ DƯ THÀNH VIÊN</h3>
@@ -231,17 +225,9 @@ hr{border-color:#2a4263}
   <button onclick="addBalance()">CỘNG SỐ DƯ</button>
  </div>
 
- <div class="panel">
-  <h3>📋 Quản lý đơn hàng</h3>
-  <div id="adminOrders">Đang tải...</div>
- </div>
-
- <div class="panel">
-  <h3>💳 Yêu cầu nạp tiền</h3>
-  <div id="adminTopups">Đang tải...</div>
- </div>
+ <div class="panel"><h3>📋 Quản lý đơn hàng</h3><div id="adminOrders">Đang tải...</div></div>
+ <div class="panel"><h3>💳 Yêu cầu nạp tiền</h3><div id="adminTopups">Đang tải...</div></div>
 </section>
-
 </main>
 
 <footer>🎄 SHOPMINHTHESPIKE 🎄<br>Liên hệ Zalo: 0383511257</footer>
@@ -280,7 +266,7 @@ hr{border-color:#2a4263}
 
 <script>
 const firebaseConfig={
- apiKey:"AIzaSyCmWuAMPsitjP1WlLiEjw1sBJqe8OG5oFw",
+ apiKey:"AIzaSyCmWuAMPsitP1JwL1LiEjw1sBJqe8OG5oFw",
  authDomain:"shopminhthespike-38224.firebaseapp.com",
  databaseURL:"https://shopminhthespike-38224-default-rtdb.asia-southeast1.firebasedatabase.app",
  projectId:"shopminhthespike-38224",
@@ -351,6 +337,23 @@ function msg(t){
  window.msgTimer=setTimeout(()=>e.style.display="none",3500);
 }
 
+function dateText(value){
+ return value?.toDate?.().toLocaleString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"})||"Đang cập nhật";
+}
+
+function tierInfo(amount){
+ amount=Number(amount||0);
+ if(amount>=1000000)return {name:"VIP",icon:"💎",class:"tier-vip"};
+ if(amount>=500000)return {name:"Đại gia",icon:"👑",class:"tier-rich"};
+ if(amount>=200000)return {name:"Đại gia mới nhú",icon:"🥈",class:"tier-new"};
+ return {name:"Đồng",icon:"🥉",class:"tier-dong"};
+}
+
+function tierHTML(amount){
+ const t=tierInfo(amount);
+ return `<span class="tier ${t.class}">${t.icon} ${t.name}</span>`;
+}
+
 function closeNotice(){
  document.getElementById("notice").style.display="none";
 }
@@ -418,22 +421,21 @@ async function submitAuth(){
   if(authMode==="login"){
    await auth.signInWithEmailAndPassword(email,password);
    closeAuth();
-  }
-  else if(authMode==="register"){
+  }else if(authMode==="register"){
    if(password.length<6)return msg("Mật khẩu cần ít nhất 6 ký tự.");
 
    const result=await auth.createUserWithEmailAndPassword(email,password);
-
    await db.collection("users").doc(result.user.uid).set({
     email:email,
+    displayName:email.split("@")[0],
     balance:0,
+    totalTopup:0,
     status:"active",
     createdAt:firebase.firestore.FieldValue.serverTimestamp()
    });
 
    closeAuth();
-  }
-  else{
+  }else{
    await auth.sendPasswordResetEmail(email);
    msg("Đã gửi email đặt lại mật khẩu.");
   }
@@ -470,7 +472,7 @@ auth.onAuthStateChanged(user=>{
   currentBalance=Number(currentProfile.balance||0);
 
   if(currentProfile.status==="locked"||currentProfile.status==="deleted"){
-   msg("Tài khoản của bạn đã bị khóa do một số lý do. Vui lòng liên hệ Admin để mở.");
+   msg("Tài khoản đã bị khóa. Vui lòng liên hệ Admin.");
    await auth.signOut();
    showBlocked();
    return;
@@ -482,27 +484,26 @@ auth.onAuthStateChanged(user=>{
 
 function renderUserBar(){
  const frozen=currentProfile.status==="frozen";
+ const name=currentProfile.displayName||currentUser.email.split("@")[0];
+ const tier=tierInfo(currentProfile.totalTopup);
 
  document.getElementById("userBar").innerHTML=`
-  <button onclick="go('account')">👤 ${safe(currentUser.email.split("@")[0])}</button>
+  <button onclick="go('account')">👤 ${safe(name)} ${tier.icon}</button>
   <button onclick="go('topup')" class="${frozen?'frozen':''}">
-   ${frozen?'❄️ ĐÓNG BĂNG':'💰'}
-   <span>${money(currentBalance)}</span>
+   ${frozen?'❄️ ĐÓNG BĂNG':'💰'} ${money(currentBalance)}
   </button>`;
 }
 
 function showBlocked(){
  const wrap=document.createElement("div");
  wrap.style.cssText="position:fixed;inset:0;background:#000d;z-index:120;display:flex;align-items:center;justify-content:center;padding:18px";
-
  wrap.innerHTML=`
   <div class="notice-box">
    <h2>🔒 TÀI KHOẢN ĐÃ BỊ KHÓA</h2>
-   <p>Tài khoản của bạn đã bị khóa do một số lý do. Vui lòng liên hệ Admin để mở.</p>
+   <p>Tài khoản của bạn đã bị khóa. Vui lòng liên hệ Admin để được hỗ trợ.</p>
    <button onclick="contactAdmin()">LIÊN HỆ ADMIN</button>
    <button onclick="this.parentElement.parentElement.remove()">ĐÓNG</button>
   </div>`;
-
  document.body.appendChild(wrap);
 }
 
@@ -516,19 +517,16 @@ function checkTrade(){
  if(currentProfile.status==="frozen"){
   const wrap=document.createElement("div");
   wrap.style.cssText="position:fixed;inset:0;background:#000d;z-index:120;display:flex;align-items:center;justify-content:center;padding:18px";
-
   wrap.innerHTML=`
    <div class="notice-box">
     <h2>❄️ TÀI KHOẢN ĐANG ĐÓNG BĂNG</h2>
-    <p>Tài khoản của bạn đã bị đóng băng do một số lý do. Vui lòng liên hệ Admin để mở.</p>
+    <p>Tài khoản của bạn đang bị đóng băng. Vui lòng liên hệ Admin.</p>
     <button onclick="contactAdmin()">LIÊN HỆ ADMIN</button>
     <button onclick="this.parentElement.parentElement.remove()">ĐÓNG</button>
    </div>`;
-
   document.body.appendChild(wrap);
   return false;
  }
-
  return true;
 }
 
@@ -555,7 +553,6 @@ async function loadProducts(){
   snap.forEach(doc=>{
    const p=doc.data();
    const stock=Number(p.stockAvailable??(p.status==="sold"?0:1));
-
    const div=document.createElement("div");
    div.className="card";
 
@@ -579,13 +576,13 @@ async function loadProducts(){
 
    const st=document.createElement("p");
    st.className=stock>0?"available":"sold";
-   st.textContent=stock>0?"🟢 Acc còn: "+stock:"🔴 Hết hàng";
+   st.textContent=stock>0?"🟢 Acc còn: "+stock:"🔴 HẾT HÀNG";
 
    const sold=document.createElement("p");
    sold.textContent="Đã bán: "+Number(p.stockSold||0);
 
    const btn=document.createElement("button");
-   btn.textContent="MUA NGAY";
+   btn.textContent=stock>0?"GỬI ĐƠN MUA":"HẾT HÀNG";
    btn.disabled=stock<=0;
    btn.onclick=()=>buyProduct(doc.id,p);
 
@@ -599,6 +596,11 @@ async function loadProducts(){
 
 async function buyProduct(id,p){
  if(!checkTrade())return;
+
+ if(Number(p.stockAvailable||0)<=0){
+  msg("Sản phẩm đã hết hàng.");
+  return;
+ }
 
  if(currentBalance<Number(p.price||0)){
   msg("Số dư không đủ. Vui lòng nạp tiền.");
@@ -621,8 +623,7 @@ async function buyProduct(id,p){
    adminNote:"",
    createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
-
-  msg("Đã gửi đơn mua. Shop sẽ kiểm tra và bàn giao acc.");
+  msg("Đã gửi đơn mua. Shop sẽ xác nhận và bàn giao.");
  }catch(e){
   msg(e.message);
  }
@@ -631,22 +632,18 @@ async function buyProduct(id,p){
 function renderPackages(){
  const type=document.getElementById("serviceType").value;
  const box=document.getElementById("packageList");
-
  box.innerHTML="";
  selectedPackage=null;
 
  packages[type].forEach(p=>{
   const div=document.createElement("div");
   div.className="item";
-
   const label=document.createElement("label");
   const radio=document.createElement("input");
-
   radio.type="radio";
   radio.name="servicePackage";
   radio.style.width="auto";
   radio.onchange=()=>selectedPackage={name:p[0],price:p[1],type};
-
   label.append(radio,document.createTextNode(" "+p[0]+" — "+money(p[1])));
   div.appendChild(label);
   box.appendChild(div);
@@ -661,7 +658,7 @@ async function submitService(){
  const note=document.getElementById("serviceNote").value.trim();
 
  if(!selectedPackage)return msg("Bạn hãy chọn một gói dịch vụ.");
- if(!username||!contact)return msg("Hãy nhập tên tài khoản game và thông tin liên hệ.");
+ if(!username||!contact)return msg("Hãy nhập tên game và thông tin liên hệ.");
 
  if(currentBalance<selectedPackage.price){
   msg("Số dư không đủ. Vui lòng nạp tiền.");
@@ -686,7 +683,6 @@ async function submitService(){
   });
 
   msg("Đã gửi yêu cầu dịch vụ!");
-
   ["gameUsername","customerContact","serviceNote"].forEach(id=>{
    document.getElementById(id).value="";
   });
@@ -697,111 +693,111 @@ async function submitService(){
 
 async function loadAccount(){
  const box=document.getElementById("accountInfo");
-
  if(!currentUser){
   box.textContent="Vui lòng đăng nhập.";
   return;
  }
 
+ const total=Number(currentProfile.totalTopup||0);
+ const tier=tierInfo(total);
+
  box.innerHTML=`
   <div class="card">
    <h2>👤 THÔNG TIN TÀI KHOẢN</h2>
+   <p class="account-name">${safe(currentProfile.displayName||currentUser.email.split("@")[0])}</p>
+   ${tierHTML(total)}
    <p>Email: <b>${safe(currentUser.email)}</b></p>
-   <p>UID: <span class="small">${safe(currentUser.uid)}</span></p>
-   <p>Trạng thái:
-    <b class="${currentProfile.status==='frozen'?'frozen':'available'}">
-     ${currentProfile.status==='frozen'?'❄️ ĐANG ĐÓNG BĂNG':'🟢 Hoạt động'}
-    </b>
-   </p>
+   <p class="small">UID: ${safe(currentUser.uid)}</p>
+   <p>Trạng thái: <b class="${currentProfile.status==="frozen"?"frozen":"available"}">${currentProfile.status==="frozen"?"❄️ ĐANG ĐÓNG BĂNG":"🟢 Hoạt động"}</b></p>
    <p>Số dư: <b class="price">${money(currentBalance)}</b></p>
-   <input id="recoveryEmail" type="email" value="${safe(currentProfile.recoveryEmail||'')}" placeholder="Email liên hệ/khôi phục">
-   <button onclick="saveRecoveryEmail()">LƯU EMAIL LIÊN HỆ</button>
-   <button onclick="resetMyPassword()">ĐẶT LẠI MẬT KHẨU</button>
+   <p>Tổng tiền nạp thành công: <b class="price">${money(total)}</b></p>
+   <p>Cấp độ: ${tier.icon} <b>${tier.name}</b></p>
+   <hr>
+   <h3>✏️ Đổi tên hiển thị</h3>
+   <input id="newDisplayName" maxlength="30" value="${safe(currentProfile.displayName||"")}" placeholder="Tên hiển thị mới">
+   <button onclick="saveDisplayName()">LƯU TÊN</button>
+   <hr>
+   <h3>🔐 Bảo mật tài khoản</h3>
+   <p class="muted">Bạn có thể yêu cầu gửi email đặt lại mật khẩu nếu vẫn truy cập được email đăng ký.</p>
+   <button onclick="resetMyPassword()">GỬI EMAIL ĐẶT LẠI MẬT KHẨU</button>
+  </div>
+  <div class="card">
+   <h3>💳 LỊCH SỬ NẠP TIỀN</h3>
+   <div id="accountTopupHistory">Đang tải...</div>
   </div>`;
+ loadMyTopupHistory();
 }
 
-async function saveRecoveryEmail(){
+async function saveDisplayName(){
+ if(!currentUser)return;
+ const name=document.getElementById("newDisplayName").value.trim();
+ if(name.length<2||name.length>30)return msg("Tên cần từ 2 đến 30 ký tự.");
  try{
-  await db.collection("users").doc(currentUser.uid).set({
-   recoveryEmail:document.getElementById("recoveryEmail").value.trim()
-  },{merge:true});
-
-  msg("Đã lưu email liên hệ.");
- }catch(e){
-  msg(e.message);
- }
+  await db.collection("users").doc(currentUser.uid).update({displayName:name});
+  msg("Đã đổi tên hiển thị.");
+  loadAccount();
+ }catch(e){msg("Không đổi được tên: "+e.message)}
 }
 
 async function resetMyPassword(){
  try{
   await auth.sendPasswordResetEmail(currentUser.email);
   msg("Đã gửi email đặt lại mật khẩu.");
- }catch(e){
-  msg(e.message);
- }
+ }catch(e){msg(e.message)}
+}
+
+async function loadMyTopupHistory(){
+ const box=document.getElementById("accountTopupHistory");
+ if(!box||!currentUser)return;
+ try{
+  const snap=await db.collection("topups").where("uid","==",currentUser.uid).get();
+  box.innerHTML="";
+  if(snap.empty){box.textContent="Bạn chưa có yêu cầu nạp tiền.";return}
+  const rows=[];
+  snap.forEach(doc=>rows.push(doc.data()));
+  rows.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  rows.forEach(x=>{
+   const div=document.createElement("div");
+   div.className="item";
+   div.innerHTML=`<b>${money(x.amount)}</b><p>Trạng thái: ${safe(x.status||"Chờ xác nhận")}</p><p class="muted">${dateText(x.createdAt)}</p><p class="small">${safe(x.note||"")}</p>`;
+   box.appendChild(div);
+  });
+ }catch(e){box.textContent="Không tải được lịch sử: "+e.message}
 }
 
 async function loadHistory(){
  const box=document.getElementById("historyList");
-
- if(!currentUser){
-  box.textContent="Vui lòng đăng nhập.";
-  return;
- }
-
+ if(!currentUser){box.textContent="Vui lòng đăng nhập.";return}
  box.textContent="Đang tải...";
-
  try{
   const snap=await db.collection("orders").where("uid","==",currentUser.uid).get();
-
   box.innerHTML="";
-
-  if(snap.empty){
-   box.textContent="Bạn chưa có đơn hàng.";
-   return;
-  }
-
-  snap.forEach(doc=>{
-   const x=doc.data();
+  if(snap.empty){box.textContent="Bạn chưa có đơn hàng.";return}
+  const rows=[];
+  snap.forEach(doc=>rows.push({id:doc.id,...doc.data()}));
+  rows.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  rows.forEach(x=>{
    const div=document.createElement("div");
    div.className="item";
-
-   const date=x.createdAt?.toDate?.().toLocaleString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"})||"Đang cập nhật";
-
    div.innerHTML=`
     <b>${safe(x.productName||x.service||"Đơn hàng")}</b>
-    <p class="muted">${date}</p>
+    <p class="muted">${dateText(x.createdAt)}</p>
     <p>Giá: ${money(x.price)}</p>
     <p class="status">Trạng thái: ${safe(x.status||"Chờ xác nhận")}</p>
     <p>Bàn giao: ${safe(x.deliveryStatus||"Đang cập nhật")}</p>
-    <p>Ghi chú shop: ${safe(x.adminNote||"Chưa có")}</p>`;
-
+    <p>Ghi chú shop: ${safe(x.adminNote||"Chưa có")}</p>
+    ${x.deliveryStatus==="Đã bàn giao"&&x.accountUsername?`<p>TK: ${safe(x.accountUsername)}</p><p>MK: ${safe(x.accountPassword)}</p>`:""}`;
    box.appendChild(div);
   });
- }catch(e){
-  box.textContent=e.message;
- }
+ }catch(e){box.textContent=e.message}
 }
 
 async function requestTopup(){
- if(!currentUser){
-  showAuth();
-  return;
- }
-
- if(currentProfile.status==="frozen"){
-  checkTrade();
-  return;
- }
-
+ if(!currentUser){showAuth();return}
+ if(currentProfile.status==="frozen"){checkTrade();return}
  const amount=Number(document.getElementById("topupAmount").value);
  const note=document.getElementById("topupNote").value.trim();
-
- if(!Number.isFinite(amount)||amount<1000){
-  msg("Số tiền tối thiểu 1.000đ.");
-  return;
- }
-
+ if(!Number.isFinite(amount)||amount<1000){msg("Số tiền tối thiểu 1.000đ.");return}
  try{
   await db.collection("topups").add({
    uid:currentUser.uid,
@@ -811,135 +807,90 @@ async function requestTopup(){
    status:"Chờ xác nhận",
    createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
-
   document.getElementById("topupResult").textContent="Đã gửi yêu cầu. Shop sẽ kiểm tra giao dịch.";
+  document.getElementById("topupAmount").value="";
+  document.getElementById("topupNote").value="";
   msg("Gửi yêu cầu thành công!");
- }catch(e){
-  msg(e.message);
- }
+ }catch(e){msg(e.message)}
 }
 
 async function loadTop(){
  const box=document.getElementById("topList");
  const home=document.getElementById("homeTop");
-
  box.textContent=home.textContent="Đang tải...";
-
  try{
-  const snap=await db.collection("top").orderBy("amount","desc").limit(10).get();
-
-  if(snap.empty){
-   box.textContent=home.textContent="Chưa có dữ liệu TOP NẠP.";
-   return;
-  }
-
+  const snap=await db.collection("users").orderBy("totalTopup","desc").limit(10).get();
+  if(snap.empty){box.textContent=home.textContent="Chưa có dữ liệu TOP NẠP.";return}
   let html="";
-
-  snap.forEach((doc,i)=>{
+  let rank=0;
+  snap.forEach(doc=>{
    const x=doc.data();
-   const rank=i+1;
+   const amount=Number(x.totalTopup||0);
+   if(amount<=0)return;
+   rank++;
    const cls=rank===1?"top1":rank===2?"top2":rank===3?"top3":"topother";
-
-   html+=`
-    <div class="item ${cls}">
-     🏅 TOP ${rank} — <b>${rank<=3?"VIP - ":""}${safe(x.name||"Khách hàng")}</b>
-     <br><span class="price">${money(x.amount)}</span>
-    </div>`;
+   const medal=rank===1?"🥇":rank===2?"🥈":rank===3?"🥉":"🏅";
+   html+=`<div class="item ${cls}">${medal} TOP ${rank} — <b>${safe(x.displayName||x.email||"Khách hàng")}</b><br>${tierHTML(amount)}<br><span class="price">${money(amount)}</span></div>`;
   });
-
+  if(!html)html="Chưa có dữ liệu TOP NẠP.";
   box.innerHTML=home.innerHTML=html;
- }catch(e){
-  box.textContent=home.textContent="Chưa thể tải TOP NẠP.";
- }
+ }catch(e){box.textContent=home.textContent="Chưa thể tải TOP NẠP: "+e.message}
 }
 
 async function addTop(){
  if(!isAdmin())return msg("Không có quyền quản trị.");
-
  const name=document.getElementById("topName").value.trim();
  const amount=Number(document.getElementById("topAmount").value);
-
- if(!name||!Number.isFinite(amount)||amount<0){
-  return msg("Nhập tên và số tiền hợp lệ.");
- }
-
+ if(!name||!Number.isFinite(amount)||amount<0)return msg("Nhập tên và số tiền hợp lệ.");
  try{
-  await db.collection("top").add({
-   name,amount,
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
-
+  await db.collection("top").add({name,amount,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
   document.getElementById("topName").value="";
   document.getElementById("topAmount").value="";
-
-  msg("Đã thêm TOP NẠP.");
+  msg("Đã thêm mục TOP thủ công.");
   loadAdminTopList();
-  loadTop();
- }catch(e){
-  msg(e.message);
- }
+ }catch(e){msg(e.message)}
 }
 
 async function loadAdminTopList(){
  const box=document.getElementById("adminTopList");
-
  try{
   const snap=await db.collection("top").get();
   box.innerHTML="";
-
   snap.forEach(doc=>{
    const x=doc.data();
    const div=document.createElement("div");
    div.className="item";
    div.textContent=x.name+" — "+money(x.amount);
-
    const edit=document.createElement("button");
    edit.textContent="SỬA";
    edit.onclick=async()=>{
     const n=prompt("Tên hiển thị:",x.name);
     if(n===null)return;
-
     const a=Number(prompt("Số tiền:",x.amount));
     if(!n.trim()||!Number.isFinite(a)||a<0)return msg("Dữ liệu không hợp lệ.");
-
     await doc.ref.update({name:n.trim(),amount:a});
     loadAdminTopList();
-    loadTop();
    };
-
    const del=document.createElement("button");
    del.textContent="XÓA";
    del.className="danger";
    del.onclick=async()=>{
-    if(confirm("Xóa mục TOP này?")){
-     await doc.ref.delete();
-     loadAdminTopList();
-     loadTop();
-    }
+    if(confirm("Xóa mục TOP thủ công này?")){await doc.ref.delete();loadAdminTopList()}
    };
-
    div.append(edit,del);
    box.appendChild(div);
   });
- }catch(e){
-  box.textContent=e.message;
- }
+ }catch(e){box.textContent=e.message}
 }
 
 document.getElementById("pImageUrl").addEventListener("input",e=>{
  const img=document.getElementById("pPreview");
-
- if(e.target.value.trim()){
-  img.src=e.target.value.trim();
-  img.classList.remove("hidden");
- }else{
-  img.classList.add("hidden");
- }
+ if(e.target.value.trim()){img.src=e.target.value.trim();img.classList.remove("hidden")}
+ else img.classList.add("hidden");
 });
 
 async function addProduct(){
  if(!isAdmin())return msg("Bạn không có quyền quản trị.");
-
  const name=document.getElementById("pName").value.trim();
  const price=Number(document.getElementById("pPrice").value);
  const category=document.getElementById("pCategory").value;
@@ -947,11 +898,9 @@ async function addProduct(){
  const imageUrl=document.getElementById("pImageUrl").value.trim();
  const stockAvailable=Number(document.getElementById("pStock").value||0);
  const stockSold=Number(document.getElementById("pSold").value||0);
-
  if(!name||!Number.isFinite(price)||price<0)return msg("Nhập tên và giá hợp lệ.");
  if(!Number.isInteger(stockAvailable)||stockAvailable<0||!Number.isInteger(stockSold)||stockSold<0)return msg("Số lượng không hợp lệ.");
- if(imageUrl&&!/^https:\/\//i.test(imageUrl))return msg("Đường dẫn ảnh cần bắt đầu bằng https://");
-
+ if(imageUrl&&!/^https:\/\//i.test(imageUrl))return msg("Đường dẫn ảnh cần HTTPS.");
  try{
   await db.collection("products").add({
    name,price,category,description,imageUrl,
@@ -959,102 +908,52 @@ async function addProduct(){
    status:stockAvailable>0?"available":"sold",
    createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
-
   msg("Đã thêm sản phẩm.");
-
-  ["pName","pPrice","pDesc","pImageUrl","pStock","pSold"].forEach(id=>{
-   document.getElementById(id).value="";
-  });
-
+  ["pName","pPrice","pDesc","pImageUrl","pStock","pSold"].forEach(id=>document.getElementById(id).value="");
   document.getElementById("pPreview").classList.add("hidden");
-
   loadAdminProducts();
   loadProducts();
- }catch(e){
-  msg("Không thêm được: "+e.message);
- }
+ }catch(e){msg("Không thêm được: "+e.message)}
 }
 
 async function loadAdminProducts(){
  const box=document.getElementById("adminProducts");
  box.textContent="Đang tải...";
-
  try{
   const snap=await db.collection("products").get();
   box.innerHTML="";
-
-  if(snap.empty){
-   box.textContent="Chưa có sản phẩm.";
-   return;
-  }
-
+  if(snap.empty){box.textContent="Chưa có sản phẩm.";return}
   snap.forEach(doc=>{
    const x=doc.data();
    const div=document.createElement("div");
    div.className="item";
-
-   div.innerHTML=`
-    <b>${safe(x.name)}</b>
-    <p>${money(x.price)}</p>
-    <p>Acc còn: ${Number(x.stockAvailable??0)} | Đã bán: ${Number(x.stockSold||0)}</p>`;
-
+   div.innerHTML=`<b>${safe(x.name)}</b><p>${money(x.price)}</p><p>Acc còn: ${Number(x.stockAvailable??0)} | Đã bán: ${Number(x.stockSold||0)}</p>`;
    const edit=document.createElement("button");
    edit.textContent="SỬA";
    edit.onclick=async()=>{
-    const n=prompt("Tên sản phẩm:",x.name);
-    if(n===null)return;
-
+    const n=prompt("Tên sản phẩm:",x.name);if(n===null)return;
     const price=Number(prompt("Giá:",x.price));
     if(!Number.isFinite(price)||price<0)return msg("Giá không hợp lệ.");
-
-    const desc=prompt("Mô tả:",x.description||"");
-    if(desc===null)return;
-
-    const url=prompt("URL ảnh HTTPS:",x.imageUrl||"");
-    if(url===null)return;
-
+    const desc=prompt("Mô tả:",x.description||"");if(desc===null)return;
+    const url=prompt("URL ảnh HTTPS:",x.imageUrl||"");if(url===null)return;
     const stock=Number(prompt("Acc còn:",x.stockAvailable??0));
     const sold=Number(prompt("Đã bán:",x.stockSold||0));
-
     if(!Number.isInteger(stock)||stock<0||!Number.isInteger(sold)||sold<0)return msg("Số lượng không hợp lệ.");
     if(url&&!/^https:\/\//i.test(url))return msg("URL ảnh cần HTTPS.");
-
-    await doc.ref.update({
-     name:n.trim(),price,description:desc,imageUrl:url,
-     stockAvailable:stock,stockSold:sold,
-     status:stock>0?"available":"sold"
-    });
-
-    loadAdminProducts();
-    loadProducts();
+    await doc.ref.update({name:n.trim(),price,description:desc,imageUrl:url,stockAvailable:stock,stockSold:sold,status:stock>0?"available":"sold"});
+    loadAdminProducts();loadProducts();
    };
-
    const del=document.createElement("button");
-   del.textContent="XÓA";
-   del.className="danger";
-   del.onclick=async()=>{
-    if(confirm("Xóa sản phẩm này?")){
-     await doc.ref.delete();
-     loadAdminProducts();
-     loadProducts();
-    }
-   };
-
+   del.textContent="XÓA";del.className="danger";
+   del.onclick=async()=>{if(confirm("Xóa sản phẩm này?")){await doc.ref.delete();loadAdminProducts();loadProducts()}};
    div.append(edit,del);
    box.appendChild(div);
   });
- }catch(e){
-  box.textContent=e.message;
- }
+ }catch(e){box.textContent=e.message}
 }
 
 async function loadAdmin(){
- if(!isAdmin()){
-  go("home");
-  msg("Bạn không có quyền quản trị.");
-  return;
- }
-
+ if(!isAdmin()){go("home");msg("Bạn không có quyền quản trị.");return}
  loadAdminProducts();
  loadAdminOrders();
  loadAdminTopups();
@@ -1065,31 +964,25 @@ async function loadAdmin(){
 async function loadMembers(){
  const box=document.getElementById("adminMembers");
  box.textContent="Đang tải...";
-
  try{
   const snap=await db.collection("users").get();
   box.innerHTML="";
-
-  if(snap.empty){
-   box.textContent="Chưa có thành viên.";
-   return;
-  }
-
+  if(snap.empty){box.textContent="Chưa có thành viên.";return}
   snap.forEach(doc=>{
    const x=doc.data();
    const state=x.status||"active";
-   const date=x.createdAt?.toDate?.().toLocaleString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"})||"Chưa có ngày";
-
+   const date=dateText(x.createdAt);
    const div=document.createElement("div");
    div.className="item";
-
    div.innerHTML=`
-    <b>${safe(x.email||doc.id)}</b>
+    <b>${safe(x.displayName||x.email||doc.id)}</b>
+    <p>${safe(x.email||"")}</p>
     <p class="small">UID: ${safe(doc.id)}</p>
     <p>Đăng ký: ${date}</p>
     <p>Số dư: ${money(x.balance)}</p>
+    <p>Tổng nạp: ${money(x.totalTopup)}</p>
+    ${tierHTML(x.totalTopup)}
     <p>Trạng thái: ${safe(state)}</p>`;
-
    const lock=document.createElement("button");
    lock.textContent=state==="locked"||state==="deleted"?"MỞ KHÓA":"KHÓA";
    lock.onclick=async()=>{
@@ -1097,7 +990,6 @@ async function loadMembers(){
     await doc.ref.update({status:state==="locked"||state==="deleted"?"active":"locked"});
     loadMembers();
    };
-
    const freeze=document.createElement("button");
    freeze.textContent=state==="frozen"?"MỞ ĐÓNG BĂNG":"ĐÓNG BĂNG";
    freeze.onclick=async()=>{
@@ -1105,197 +997,152 @@ async function loadMembers(){
     await doc.ref.update({status:state==="frozen"?"active":"frozen"});
     loadMembers();
    };
-
    const history=document.createElement("button");
    history.textContent="XEM LỊCH SỬ";
    history.onclick=()=>loadMemberHistory(doc.id,x.email);
-
    const del=document.createElement("button");
-   del.textContent="XÓA KHỎI SHOP";
-   del.className="danger";
+   del.textContent="XÓA KHỎI SHOP";del.className="danger";
    del.onclick=async()=>{
     if(!confirm("Đánh dấu tài khoản đã xóa khỏi shop?"))return;
     await doc.ref.update({status:"deleted"});
     loadMembers();
    };
-
    div.append(lock,freeze,history,del);
    box.appendChild(div);
   });
- }catch(e){
-  box.textContent=e.message;
- }
+ }catch(e){box.textContent=e.message}
 }
 
 async function loadMemberHistory(uid,email){
  const box=document.getElementById("memberHistory");
  box.innerHTML="<h3>Lịch sử: "+safe(email||uid)+"</h3>";
-
  for(const col of ["topups","orders"]){
   const heading=document.createElement("h4");
   heading.textContent=col==="topups"?"LỊCH SỬ NẠP TIỀN":"LỊCH SỬ MUA ACC / DỊCH VỤ";
   box.appendChild(heading);
-
   try{
    const snap=await db.collection(col).where("uid","==",uid).get();
-
    snap.forEach(doc=>{
     const x=doc.data();
     const p=document.createElement("p");
     p.className="item";
-
-    p.textContent=
-     (x.productName||x.service||"Nạp tiền")+" | "+
-     money(x.amount||x.price)+" | "+
-     (x.status||"")+" | "+
-     (x.createdAt?.toDate?.().toLocaleString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"})||"Chưa có ngày");
-
+    p.textContent=(x.productName||x.service||"Nạp tiền")+" | "+money(x.amount||x.price)+" | "+(x.status||"")+" | "+dateText(x.createdAt);
     box.appendChild(p);
    });
   }catch(e){
-   const p=document.createElement("p");
-   p.textContent=e.message;
-   box.appendChild(p);
+   const p=document.createElement("p");p.textContent=e.message;box.appendChild(p);
   }
  }
 }
 
 async function addBalance(){
  if(!isAdmin())return msg("Không có quyền.");
-
  const uid=document.getElementById("balanceUid").value.trim();
  const amount=Number(document.getElementById("balanceAmount").value);
-
  if(!uid||!Number.isInteger(amount)||amount<=0)return msg("Nhập UID và số tiền nguyên dương.");
-
  try{
-  await db.collection("users").doc(uid).update({
-   balance:firebase.firestore.FieldValue.increment(amount)
-  });
-
+  await db.collection("users").doc(uid).update({balance:firebase.firestore.FieldValue.increment(amount)});
   msg("Đã cộng số dư.");
   document.getElementById("balanceAmount").value="";
   loadMembers();
- }catch(e){
-  msg("Không cộng được: "+e.message);
- }
+ }catch(e){msg("Không cộng được: "+e.message)}
 }
 
 async function loadAdminOrders(){
  const box=document.getElementById("adminOrders");
  box.textContent="Đang tải...";
-
  try{
   const snap=await db.collection("orders").get();
   box.innerHTML="";
-
-  if(snap.empty){
-   box.textContent="Chưa có đơn hàng.";
-   return;
-  }
-
+  if(snap.empty){box.textContent="Chưa có đơn hàng.";return}
   snap.forEach(doc=>{
    const x=doc.data();
    const div=document.createElement("div");
    div.className="item";
-
    div.innerHTML=`
     <b>${safe(x.email||"Khách")}</b>
     <p>${safe(x.productName||x.service||"Đơn hàng")} | ${money(x.price)}</p>
-    <p class="small">Gửi lúc: ${x.createdAt?.toDate?.().toLocaleString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"})||"Chưa có ngày"}</p>
+    <p class="small">Gửi lúc: ${dateText(x.createdAt)}</p>
     <p>Tên game: ${safe(x.gameUsername||"Không có")}</p>
     <p>Liên hệ: ${safe(x.contact||"Không có")}</p>
     <p>Ghi chú: ${safe(x.note||"")}</p>`;
-
    const select=document.createElement("select");
-
    ["Chờ xác nhận","Đang thực hiện","Hoàn thành","Đã hủy"].forEach(v=>{
-    const op=document.createElement("option");
-    op.value=v;
-    op.textContent=v;
+    const op=document.createElement("option");op.value=v;op.textContent=v;
     if(v===(x.status||"Chờ xác nhận"))op.selected=true;
     select.appendChild(op);
    });
-
    const note=document.createElement("textarea");
-   note.placeholder="Ghi chú gửi khách";
-   note.value=x.adminNote||"";
-
+   note.placeholder="Ghi chú gửi khách";note.value=x.adminNote||"";
+   const delivery=document.createElement("select");
+   ["Chờ shop bàn giao","Đang bàn giao","Đã bàn giao"].forEach(v=>{
+    const op=document.createElement("option");op.value=v;op.textContent=v;
+    if(v===(x.deliveryStatus||"Chờ shop bàn giao"))op.selected=true;
+    delivery.appendChild(op);
+   });
    const save=document.createElement("button");
    save.textContent="LƯU CẬP NHẬT";
    save.onclick=async()=>{
-    await doc.ref.update({status:select.value,adminNote:note.value});
+    await doc.ref.update({status:select.value,deliveryStatus:delivery.value,adminNote:note.value});
     msg("Đã cập nhật đơn.");
     loadAdminOrders();
    };
-
-   div.append(select,note,save);
+   div.append(select,delivery,note,save);
    box.appendChild(div);
   });
- }catch(e){
-  box.textContent=e.message;
- }
+ }catch(e){box.textContent=e.message}
 }
 
 async function loadAdminTopups(){
  const box=document.getElementById("adminTopups");
  box.textContent="Đang tải...";
-
  try{
   const snap=await db.collection("topups").get();
   box.innerHTML="";
-
-  if(snap.empty){
-   box.textContent="Chưa có yêu cầu nạp.";
-   return;
-  }
-
+  if(snap.empty){box.textContent="Chưa có yêu cầu nạp.";return}
   snap.forEach(doc=>{
    const x=doc.data();
    const div=document.createElement("div");
    div.className="item";
-
    div.innerHTML=`
     <b>${safe(x.email||"Khách")}</b>
     <p>${money(x.amount)} | ${safe(x.note||"")}</p>
-    <p>Trạng thái: ${safe(x.status||"Chờ xác nhận")}</p>`;
-
+    <p>Trạng thái: ${safe(x.status||"Chờ xác nhận")}</p>
+    <p class="muted">${dateText(x.createdAt)}</p>`;
    const select=document.createElement("select");
-
    ["Chờ xác nhận","Đã nhận tiền","Không hợp lệ"].forEach(v=>{
-    const op=document.createElement("option");
-    op.value=v;
-    op.textContent=v;
+    const op=document.createElement("option");op.value=v;op.textContent=v;
     if(v===(x.status||"Chờ xác nhận"))op.selected=true;
     select.appendChild(op);
    });
-
    const save=document.createElement("button");
    save.textContent="CẬP NHẬT TRẠNG THÁI";
-
    save.onclick=async()=>{
-    if(x.status==="Đã nhận tiền"){
-     return msg("Yêu cầu này đã được xác nhận trước đó.");
-    }
-
-    await doc.ref.update({status:select.value});
-
-    if(select.value==="Đã nhận tiền"){
-     await db.collection("users").doc(x.uid).update({
-      balance:firebase.firestore.FieldValue.increment(Number(x.amount||0))
+    const newStatus=select.value;
+    try{
+     await db.runTransaction(async tx=>{
+      const topRef=db.collection("topups").doc(doc.id);
+      const userRef=db.collection("users").doc(x.uid);
+      const topDoc=await tx.get(topRef);
+      if(!topDoc.exists)throw new Error("Không tìm thấy yêu cầu nạp.");
+      const old=topDoc.data();
+      if(old.status==="Đã nhận tiền")throw new Error("Yêu cầu này đã được xác nhận trước đó.");
+      tx.update(topRef,{status:newStatus});
+      if(newStatus==="Đã nhận tiền"){
+       tx.update(userRef,{
+        balance:firebase.firestore.FieldValue.increment(Number(x.amount||0)),
+        totalTopup:firebase.firestore.FieldValue.increment(Number(x.amount||0))
+       });
+      }
      });
-    }
-
-    msg("Đã cập nhật yêu cầu nạp.");
-    loadAdminTopups();
+     msg("Đã cập nhật yêu cầu nạp.");
+     loadAdminTopups();loadMembers();loadTop();
+    }catch(e){msg(e.message)}
    };
-
    div.append(select,save);
    box.appendChild(div);
   });
- }catch(e){
-  box.textContent=e.message;
- }
+ }catch(e){box.textContent=e.message}
 }
 
 function updateClock(){
