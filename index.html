@@ -256,11 +256,30 @@ hr{border-color:#2a4263}
   <input id="authPassword" type="password" placeholder="Mật khẩu">
   <input id="authPasswordConfirm" type="password" placeholder="Nhập lại mật khẩu" style="display:none">
 
-  <button id="authSubmit" onclick="submitAuth()">TIẾP TỤC</button>
-  <button onclick="setAuthMode('login')">ĐĂNG NHẬP</button>
-  <button onclick="setAuthMode('register')">ĐĂNG KÝ</button>
-  <button onclick="setAuthMode('reset')">QUÊN MẬT KHẨU</button>
-  <button onclick="closeAuth()" style="background:#40516a">ĐÓNG</button>
+
+<button id="authSubmit" onclick="submitAuth()">ĐĂNG NHẬP</button>
+
+<div style="text-align:center;margin-top:12px">
+  <button type="button" onclick="setAuthMode('register')"
+    style="background:#1c3557">
+    CHƯA CÓ TÀI KHOẢN? ĐĂNG KÝ
+  </button>
+
+  <button type="button" onclick="setAuthMode('login')"
+    style="background:#1c3557">
+    ĐÃ CÓ TÀI KHOẢN? ĐĂNG NHẬP
+  </button>
+
+  <button type="button" onclick="setAuthMode('reset')"
+    style="background:#1c3557">
+    QUÊN MẬT KHẨU?
+  </button>
+</div>
+
+<button onclick="closeAuth()" style="background:#40516a">
+  ĐÓNG
+</button>
+
  </div>
 </div>
 
