@@ -1137,7 +1137,10 @@ async function loadAdminTopups(){
      });
      msg("Đã cập nhật yêu cầu nạp.");
      loadAdminTopups();loadMembers();loadTop();
-    }catch(e){msg(e.message)}
+    }catch(e){
+  console.log("FIREBASE ERROR:", e.code, e.message);
+  msg(e.code + " - " + e.message);
+}
    };
    div.append(select,save);
    box.appendChild(div);
