@@ -80,28 +80,159 @@ footer{text-align:center;padding:25px;color:#8293ad}
  display:none;z-index:100;max-width:90%;text-align:center
 }
 a{color:#62caff}
+
+.topbar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:13px 15px;
+ background:#0d192c;
+ border-bottom:1px solid #25466b;
+ position:sticky;
+ top:0;
+ z-index:30;
+}
+.top-actions{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+.menu-btn{
+ width:43px;
+ height:43px;
+ font-size:23px;
+ padding:0;
+ border:1px solid #3478b8;
+ background:#142b49;
+ border-radius:12px;
+}
+.side-menu{
+ position:fixed;
+ top:0;
+ right:-290px;
+ width:270px;
+ max-width:85%;
+ height:100%;
+ padding:22px 15px;
+ background:#101d32;
+ border-left:1px solid #3277b5;
+ z-index:60;
+ transition:right .25s ease;
+ overflow-y:auto;
+}
+.side-menu.open{right:0}
+.menu-title{
+ color:#58caff;
+ font-weight:bold;
+ font-size:19px;
+ margin-bottom:20px;
+}
+.side-menu button{
+ width:100%;
+ display:block;
+ text-align:left;
+ margin:7px 0;
+ padding:14px;
+ background:#192b45;
+ border:1px solid #2c4566;
+ border-radius:10px;
+}
+#menuOverlay{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#0009;
+ z-index:55;
+}
+#menuOverlay.show{display:block}
+
+/* BẢNG ĐĂNG NHẬP */
+.auth-overlay{
+ position:fixed;
+ inset:0;
+ background:#000c;
+ z-index:80;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+}
+.auth-box{
+ width:100%;
+ max-width:390px;
+ background:linear-gradient(145deg,#142945,#10182c);
+ border:1px solid #398bd0;
+ border-radius:20px;
+ padding:24px;
+ box-shadow:0 0 30px #168cff35;
+}
+.auth-box h2{
+ text-align:center;
+ color:#62caff;
+ margin-top:0;
+}
+.auth-input{
+ display:flex;
+ align-items:center;
+ background:#091526;
+ border:1px solid #304968;
+ border-radius:11px;
+ margin:12px 0;
+ padding:0 12px;
+}
+.auth-input span{font-size:19px}
+.auth-input input{
+ border:0;
+ outline:none;
+ background:transparent;
+ margin:0;
+ padding:15px 10px;
+}
+.auth-submit{
+ width:100%;
+ padding:14px;
+ margin-top:12px;
+}
+.auth-link{
+ text-align:center;
+ color:#68caff;
+ cursor:pointer;
+ margin-top:15px;
+ font-size:14px;
+}
+.auth-close{
+ float:right;
+ background:#273951;
+}
+
 </style>
 </head>
 
 <body>
 
-<header>
- <div class="logo">⚡ SHOPMINHTHESPIKE</div>
- <div id="userBar">
-  <button onclick="showAuth()">ĐĂNG NHẬP</button>
- </div>
+
+<header class="topbar">
+  <div class="logo">⚡ SHOPMINHTHESPIKE</div>
+  <div class="top-actions">
+    <span id="headerBalance"></span>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </div>
 </header>
 
-<nav>
- <button onclick="go('home')">🏠 Trang chủ</button>
- <button onclick="go('top')">🏆 TOP NẠP</button>
- <button onclick="go('products')">🛒 Cửa hàng</button>
- <button onclick="go('services')">🎮 Dịch vụ</button>
- <button onclick="go('account')">👤 Tài khoản</button>
- <button onclick="go('history')">📋 Đơn hàng</button>
- <button onclick="go('topup')">💳 Nạp tiền</button>
- <button onclick="go('admin')">⚙️ Quản trị</button>
-</nav>
+<div id="sideMenu" class="side-menu">
+  <div class="menu-title">MENU SHOP</div>
+  <button onclick="go('home');toggleMenu()">🏠 Trang chủ</button>
+  <button onclick="go('top');toggleMenu()">🏆 TOP NẠP</button>
+  <button onclick="go('products');toggleMenu()">🛒 Cửa hàng</button>
+  <button onclick="go('services');toggleMenu()">🎮 Dịch vụ</button>
+  <button onclick="go('account');toggleMenu()">👤 Tài khoản</button>
+  <button onclick="go('history');toggleMenu()">📋 Lịch sử đơn hàng</button>
+  <button onclick="go('topup');toggleMenu()">💳 Nạp tiền</button>
+  <button onclick="go('admin');toggleMenu()">⚙️ Quản trị</button>
+  <button onclick="showAuth();toggleMenu()">🔐 Đăng nhập / Đăng ký</button>
+  <button onclick="logout();toggleMenu()">🚪 Đăng xuất</button>
+</div>
+<div id="menuOverlay" onclick="toggleMenu()"></div>
 
 <main>
 
@@ -619,6 +750,86 @@ async function loadAdminTopups(){
   });
  }catch(e){box.textContent=e.message;}
 }
+
+function toggleMenu(){
+ document.getElementById("sideMenu").classList.toggle("open");
+ document.getElementById("menuOverlay").classList.toggle("show");
+}
+
+function showAuth(){
+ document.getElementById("authPopup")?.remove();
+
+ const popup=document.createElement("div");
+ popup.id="authPopup";
+ popup.className="auth-overlay";
+
+ popup.innerHTML=`
+  <div class="auth-box">
+   <button class="auth-close" onclick="document.getElementById('authPopup').remove()">✕</button>
+   <h2>⚡ SHOPMINHTHESPIKE</h2>
+   <p style="text-align:center;color:#9eb5d1">Đăng nhập tài khoản của bạn</p>
+
+   <div class="auth-input">
+    <span>✉️</span>
+    <input id="authEmail" type="email" placeholder="Nhập email">
+   </div>
+
+   <div class="auth-input">
+    <span>🔒</span>
+    <input id="authPassword" type="password" placeholder="Nhập mật khẩu">
+   </div>
+
+   <button class="auth-submit" onclick="popupLogin()">ĐĂNG NHẬP</button>
+   <button class="auth-submit" style="background:#263e61" onclick="popupRegister()">TẠO TÀI KHOẢN</button>
+
+   <div class="auth-link" onclick="popupReset()">Quên mật khẩu?</div>
+  </div>
+ `;
+ document.body.appendChild(popup);
+}
+
+function authValues(){
+ return {
+  email:document.getElementById("authEmail").value.trim(),
+  password:document.getElementById("authPassword").value
+ };
+}
+
+async function popupLogin(){
+ const {email,password}=authValues();
+ if(!email||!password){msg("Vui lòng nhập đầy đủ thông tin.");return;}
+ try{
+  await auth.signInWithEmailAndPassword(email,password);
+  document.getElementById("authPopup").remove();
+  msg("Đăng nhập thành công!");
+ }catch(e){msg(e.message);}
+}
+
+async function popupRegister(){
+ const {email,password}=authValues();
+ if(!email||!password){msg("Vui lòng nhập email và mật khẩu.");return;}
+ if(password.length<6){msg("Mật khẩu cần ít nhất 6 ký tự.");return;}
+ try{
+  const result=await auth.createUserWithEmailAndPassword(email,password);
+  await db.collection("users").doc(result.user.uid).set({
+   email:email,
+   balance:0,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  document.getElementById("authPopup").remove();
+  msg("Tạo tài khoản thành công!");
+ }catch(e){msg(e.message);}
+}
+
+async function popupReset(){
+ const email=document.getElementById("authEmail").value.trim();
+ if(!email){msg("Hãy nhập email trước.");return;}
+ try{
+  await auth.sendPasswordResetEmail(email);
+  msg("Đã gửi email khôi phục mật khẩu.");
+ }catch(e){msg(e.message);}
+}
+
 </script>
 
 </body>
