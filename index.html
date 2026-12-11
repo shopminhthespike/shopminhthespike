@@ -270,5 +270,15 @@ db.collection("products").orderBy("createdAt","desc").onSnapshot(snapshot => {
   $("shopMsg").textContent = "Chưa tải được sản phẩm. Kiểm tra Firestore đã tạo database và rules.";
 });
 </script>
+<div id="welcomePopup" style="position:fixed;inset:0;background:#000c;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#101d35;border:1px solid #3995ff;border-radius:18px;padding:25px;text-align:center;width:100%;max-width:380px;color:white">
+    <h2 style="color:#55aaff">THÔNG BÁO</h2>
+    <h3>CHÀO MỪNG BẠN ĐẾN VỚI SHOPMINHSPIKE</h3>
+    <p>Shop chuyên bán Acc Game The Spike từ acc thường đến VIP, phù hợp với nhu cầu của mọi người.</p>
+    <p>SHOPMINHSPIKE nhận cày ball + vàng giá siêu rẻ (tặng exp).</p>
+    <p>Trao Đổi Liên Hệ Zalo: <strong>0383511257</strong></p>
+    <button onclick="document.getElementById('welcomePopup').remove()" style="background:#1677ed;color:white;border:0;border-radius:10px;padding:12px 25px;font-weight:bold">ĐÃ HIỂU</button>
+  </div>
+</div>
 </body>
 </html>
