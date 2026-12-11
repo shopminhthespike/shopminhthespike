@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>SHOPMINHTHESPIKE</title>
+<style>
+:root{--bg:#080d18;--panel:#111b2e;--panel2:#0c1526;--line:#263b5d;--blue:#1677ed;--cyan:#49a5ff;--muted:#9db3d4;--white:#f4f8ff;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#102342 0,#080d18 55%);color:var(--white);font:15px Arial,sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:#080d18ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.wrap{max-width:1100px;margin:auto;padding:15px 18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:900;letter-spacing:.5px;color:var(--cyan);font-size:19px}.nav{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:white;font-weight:700;cursor:pointer}
+button.secondary,.btn.secondary{background:#243955}button.danger{background:#963c50}button:disabled{opacity:.55;cursor:wait}
+main{max-width:1100px;margin:auto;padding:24px 18px 60px}
+.hero{padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,#142b4c,#101a2c 70%);margin-bottom:22px}
+.kicker{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(28px,6vw,48px);margin:10px 0}.muted{color:var(--muted);line-height:1.55}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:15px}
+.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}
+.product-art{height:125px;border-radius:12px;background:linear-gradient(135deg,#173b68,#0b1424);display:grid;place-items:center;font-size:40px;margin-bottom:13px}
+h2{font-size:22px;margin:0 0 14px}h3{margin:5px 0 8px}.price{font-size:20px;color:#67b5ff;font-weight:900;margin:12px 0}
+input,textarea,select{width:100%;padding:12px;margin:6px 0 12px;background:#091323;border:1px solid #344761;border-radius:9px;color:white;font:inherit}
+textarea{min-height:85px;resize:vertical}label{font-size:13px;color:var(--muted)}
+.hidden{display:none!important}.status{min-height:22px;color:var(--red);font-size:13px}.pill{font-size:11px;padding:5px 8px;border-radius:20px;background:#18385e;color:#9fd0ff}
+.modal{max-width:440px;margin:30px auto}.modal h2{text-align:center}.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1}
+footer{text-align:center;color:#7489a9;padding:28px 15px;font-size:12px}
+small{color:var(--muted)}.adminbox{border:1px solid #376ba8;background:#0d1e35;border-radius:14px;padding:16px;margin:20px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1}
+@media(max-width:560px){.wrap,main{padding-left:13px;padding-right:13px}.hero{padding:20px}.top{align-items:flex-start;flex-direction:column}.nav{width:100%}.nav button{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand">◆ SHOPMINHTHESPIKE</div>
+  <div class="nav">
+    <button class="secondary" id="homeBtn">Cửa hàng</button>
+    <button id="authBtn">Đăng nhập</button>
+    <button class="secondary hidden" id="logoutBtn">Đăng xuất</button>
+  </div>
+</div></header>
+<main>
+  <section class="hero">
+    <div class="kicker">THE SPIKE CROSS • GAMING STORE</div>
+    <h1>SHOPMINHTHESPIKE</h1>
+    <p class="muted">Cửa hàng tài khoản game và thông tin sản phẩm. Chọn sản phẩm để xem chi tiết và liên hệ.</p>
+    <div class="row"><span class="pill">Giao diện gaming</span><span class="pill">Tài khoản thành viên</span><span class="pill">Quản lý bởi Admin</span></div>
+  </section>
+
+  <section id="authPanel" class="panel modal hidden">
+    <h2 id="authTitle">Đăng nhập</h2>
+    <div class="tabs"><button id="loginTab">Đăng nhập</button><button class="secondary" id="registerTab">Đăng ký</button></div>
+    <form id="authForm">
+      <label>Tên tài khoản (3–24 ký tự: chữ thường, số, dấu . _ -)</label>
+      <input id="username" minlength="3" maxlength="24" autocomplete="username" required placeholder="ten_tai_khoan">
+      <label>Mật khẩu (ít nhất 6 ký tự)</label>
+      <input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="Mật khẩu">
+      <div id="confirmWrap" class="hidden"><label>Nhập lại mật khẩu</label><input id="confirm" type="password" minlength="6" autocomplete="new-password"></div>
+      <button id="authSubmit" type="submit" style="width:100%">ĐĂNG NHẬP</button>
+      <p id="authMsg" class="status"></p>
+    </form>
+    <small>Tên tài khoản được dùng làm tên đăng nhập. Không dùng mật khẩu trùng với tài khoản quan trọng khác.</small>
+  </section>
+
+  <section id="shopSection">
+    <div class="row between"><h2>Cửa hàng</h2><span id="count" class="muted">Đang tải sản phẩm…</span></div>
+    <div id="products" class="grid"></div>
+    <p id="shopMsg" class="muted"></p>
+  </section>
+
+  <section id="adminSection" class="adminbox hidden">
+    <div class="row between"><h2>⚙ Quản lý cửa hàng</h2><span class="pill">ADMIN</span></div>
+    <p class="muted">Chỉ tài khoản có UID được cấp quyền trong Firestore Rules mới có thể ghi hoặc xóa sản phẩm.</p>
+    <form id="productForm">
+      <input id="productId" type="hidden">
+      <label>Tên sản phẩm</label><input id="pName" maxlength="80" required placeholder="Ví dụ: Tài khoản The Spike Cross">
+      <label>Giá (VNĐ)</label><input id="pPrice" type="number" min="0" step="1000" required placeholder="100000">
+      <label>Mô tả sản phẩm</label><textarea id="pDesc" maxlength="1200" required placeholder="Mô tả rõ nội dung sản phẩm, tình trạng và điều kiện giao dịch"></textarea>
+      <label>Link ảnh sản phẩm (không bắt buộc)</label><input id="pImage" type="url" placeholder="https://...">
+      <label>Thông tin liên hệ (không để mật khẩu game)</label><input id="pContact" maxlength="120" placeholder="Ví dụ: Facebook / Zalo">
+      <div class="actions"><button id="saveProduct" type="submit">ĐĂNG SẢN PHẨM</button><button class="secondary" type="button" id="clearProduct">Làm mới</button></div>
+      <p id="adminMsg" class="status"></p>
+    </form>
+  </section>
+  <section id="accountPanel" class="panel hidden"><h2>Tài khoản của bạn</h2><p id="accountName" class="muted"></p></section>
+</main>
+<footer>SHOPMINHTHESPIKE · Website cá nhân</footer>
+
+<div id="detailModal" class="hidden" style="position:fixed;inset:0;background:#000b;z-index:10;overflow:auto;padding:18px">
+ <div class="panel modal" style="margin-top:8vh">
+  <div class="row between"><h2 id="detailName">Sản phẩm</h2><button class="secondary" id="closeDetail">Đóng</button></div>
+  <div id="detailBody" class="muted"></div>
+  <p class="price" id="detailPrice"></p><p id="detailContact" class="muted"></p>
+ </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+<script>
+// 1) Thay 5 giá trị dưới đây bằng Firebase Web App config của bạn.
+const firebaseConfig = {
+  apiKey: "AIzaSyCmWuAMPsitjP1WlLiEjw1sBJqe8OG5oFw",
+  authDomain: "shopminhthespike-38224.firebaseapp.com",
+  projectId: "shopminhthespike-38224",
+  appId: "Gz4WdBcfIpfw8xxb28fqBa9Wlpc2"
+};
+// Username được ánh xạ thành email nội bộ để Firebase Authentication xử lý mật khẩu.
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+auth.languageCode = "vi";
+
+let registerMode = false;
+let currentUser = null;
+let productsCache = [];
+
+const $ = id => document.getElementById(id);
+const usernamePattern = /^[a-z0-9._-]{3,24}$/;
+const normalizeName = s => s.trim().toLowerCase();
+function internalEmail(name) {
+  return normalizeName(name) + "@" + firebaseConfig.projectId + ".users.shopminhthespike.invalid";
+}
+function money(n) {
+  return new Intl.NumberFormat("vi-VN").format(Number(n) || 0) + " đ";
+}
+function safeText(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function setAuthMode(reg) {
+  registerMode = reg;
+  $("authTitle").textContent = reg ? "Tạo tài khoản" : "Đăng nhập";
+  $("authSubmit").textContent = reg ? "ĐĂNG KÝ" : "ĐĂNG NHẬP";
+  $("confirmWrap").classList.toggle("hidden", !reg);
+  $("confirm").required = reg;
+  $("loginTab").className = reg ? "secondary" : "";
+  $("registerTab").className = reg ? "" : "secondary";
+  $("authMsg").textContent = "";
+}
+$("loginTab").onclick = () => setAuthMode(false);
+$("registerTab").onclick = () => setAuthMode(true);
+$("authBtn").onclick = () => { $("authPanel").classList.toggle("hidden"); window.scrollTo({top:0,behavior:"smooth"}); };
+$("homeBtn").onclick = () => window.scrollTo({top:0,behavior:"smooth"});
+$("logoutBtn").onclick = () => auth.signOut();
+$("closeDetail").onclick = () => $("detailModal").classList.add("hidden");
+$("clearProduct").onclick = clearProductForm;
+
+$("authForm").onsubmit = async e => {
+  e.preventDefault();
+  const name = normalizeName($("username").value);
+  const pass = $("password").value;
+  if (!usernamePattern.test(name)) { $("authMsg").textContent = "Tên tài khoản không hợp lệ."; return; }
+  if (registerMode && pass !== $("confirm").value) { $("authMsg").textContent = "Mật khẩu nhập lại không khớp."; return; }
+  $("authSubmit").disabled = true;
+  $("authMsg").textContent = "Đang xử lý…";
+  try {
+    const email = internalEmail(name);
+    if (registerMode) {
+      const credential = await auth.createUserWithEmailAndPassword(email, pass);
+      await credential.user.updateProfile({displayName:name});
+    } else {
+      await auth.signInWithEmailAndPassword(email, pass);
+    }
+    $("authMsg").textContent = "";
+    $("authPanel").classList.add("hidden");
+  } catch(err) {
+    const map = {
+      "auth/email-already-in-use":"Tên tài khoản đã được sử dụng.",
+      "auth/invalid-credential":"Tên tài khoản hoặc mật khẩu không đúng.",
+      "auth/weak-password":"Mật khẩu cần ít nhất 6 ký tự.",
+      "auth/too-many-requests":"Thử lại sau một lúc.",
+      "auth/network-request-failed":"Kiểm tra kết nối Internet.",
+      "auth/operation-not-allowed":"Bạn chưa bật Email/Password trong Firebase.",
+      "auth/invalid-api-key":"Firebase API key chưa đúng."
+    };
+    $("authMsg").textContent = map[err.code] || ("Có lỗi: " + err.code);
+  } finally { $("authSubmit").disabled = false; }
+};
+
+function clearProductForm() {
+  $("productForm").reset(); $("productId").value = "";
+  $("saveProduct").textContent = "ĐĂNG SẢN PHẨM"; $("adminMsg").textContent = "";
+}
+$("productForm").onsubmit = async e => {
+  e.preventDefault();
+  if (!currentUser) return;
+  const item = {
+    name:$("pName").value.trim(),
+    price:Number($("pPrice").value),
+    description:$("pDesc").value.trim(),
+    image:$("pImage").value.trim(),
+    contact:$("pContact").value.trim(),
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  };
+  if (!item.name || !item.description || !Number.isFinite(item.price) || item.price < 0) {
+    $("adminMsg").textContent = "Vui lòng kiểm tra tên, giá và mô tả."; return;
+  }
+  $("saveProduct").disabled = true;
+  try {
+    const id = $("productId").value;
+    if (id) await db.collection("products").doc(id).update(item);
+    else await db.collection("products").add({...item,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    $("adminMsg").textContent = "Đã lưu sản phẩm.";
+    clearProductForm();
+  } catch(err) { $("adminMsg").textContent = "Không thể lưu. Kiểm tra quyền Admin và Firestore Rules."; }
+  finally { $("saveProduct").disabled = false; }
+};
+
+function editProduct(id) {
+  const p = productsCache.find(x => x.id === id); if (!p) return;
+  $("productId").value = id; $("pName").value = p.name || "";
+  $("pPrice").value = p.price || 0; $("pDesc").value = p.description || "";
+  $("pImage").value = p.image || ""; $("pContact").value = p.contact || "";
+  $("saveProduct").textContent = "CẬP NHẬT SẢN PHẨM";
+  $("adminMsg").textContent = "Đang sửa: " + p.name;
+  $("adminSection").scrollIntoView({behavior:"smooth"});
+}
+async function deleteProduct(id) {
+  if (!confirm("Bạn chắc chắn muốn xóa sản phẩm này?")) return;
+  try { await db.collection("products").doc(id).delete(); }
+  catch(e) { alert("Không thể xóa. Kiểm tra quyền Admin."); }
+}
+function showDetail(id) {
+  const p = productsCache.find(x => x.id === id); if (!p) return;
+  $("detailName").textContent = p.name || "Sản phẩm";
+  $("detailBody").textContent = p.description || "";
+  $("detailPrice").textContent = money(p.price);
+  $("detailContact").textContent = p.contact ? "Liên hệ: " + p.contact : "Liên hệ người quản lý cửa hàng để biết thêm thông tin.";
+  $("detailModal").classList.remove("hidden");
+}
+function renderProducts() {
+  $("count").textContent = productsCache.length + " sản phẩm";
+  const root = $("products"); root.innerHTML = "";
+  if (!productsCache.length) {
+    $("shopMsg").textContent = "Chưa có sản phẩm. Admin có thể đăng sản phẩm sau khi cấu hình quyền.";
+    return;
+  }
+  $("shopMsg").textContent = "";
+  productsCache.forEach(p => {
+    const card = document.createElement("article");
+    card.className = "card";
+    const image = p.image && /^https:\/\/[^ ]+/i.test(p.image)
+      ? `<img src="${safeText(p.image)}" alt="" style="width:100%;height:125px;object-fit:cover;border-radius:12px;margin-bottom:13px" onerror="this.remove()">`
+      : "";
+    card.innerHTML = `${image}<div class="product-art">🏐</div><span class="pill">THE SPIKE CROSS</span><h3>${safeText(p.name)}</h3><p class="muted">${safeText((p.description||"").slice(0,100))}${(p.description||"").length>100?"…":""}</p><div class="price">${money(p.price)}</div><button class="detailBtn" style="width:100%">XEM CHI TIẾT</button><div class="actions adminActions ${currentUser && window.ADMIN_UID && currentUser.uid===window.ADMIN_UID?"":"hidden"}"><button class="secondary editBtn">Sửa</button><button class="danger deleteBtn">Xóa</button></div>`;
+    card.querySelector(".detailBtn").onclick = () => showDetail(p.id);
+    const edit = card.querySelector(".editBtn"); if(edit) edit.onclick = () => editProduct(p.id);
+    const del = card.querySelector(".deleteBtn"); if(del) del.onclick = () => deleteProduct(p.id);
+    root.appendChild(card);
+  });
+}
+// Admin UID sẽ được điền sau khi bạn tạo tài khoản và lấy UID.
+// Chỉ ẩn/hiện giao diện; quyền bảo mật thực sự nằm trong Firestore Rules.
+window.ADMIN_UID = "DAN_UID_ADMIN";
+auth.onAuthStateChanged(user => {
+  currentUser = user;
+  $("authBtn").classList.toggle("hidden",!!user);
+  $("logoutBtn").classList.toggle("hidden",!user);
+  $("accountPanel").classList.toggle("hidden",!user);
+  $("accountName").textContent = user ? "Đã đăng nhập với tên: " + (user.displayName || user.email.split("@")[0]) : "";
+  const isAdmin = !!(user && window.ADMIN_UID !== "DAN_UID_ADMIN" && user.uid === window.ADMIN_UID);
+  $("adminSection").classList.toggle("hidden",!isAdmin);
+  renderProducts();
+});
+db.collection("products").orderBy("createdAt","desc").onSnapshot(snapshot => {
+  productsCache = snapshot.docs.map(d => ({id:d.id,...d.data()}));
+  renderProducts();
+}, err => {
+  $("shopMsg").textContent = "Chưa tải được sản phẩm. Kiểm tra Firestore đã tạo database và rules.";
+});
+</script>
+</body>
+</html>
