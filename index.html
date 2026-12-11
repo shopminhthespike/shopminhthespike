@@ -51,20 +51,87 @@ footer{text-align:center;color:#9aa8bb;padding:20px}
 .auth-buttons button{flex:1}
 .badge{display:inline-block;background:#e6b94d;color:#17120a;padding:5px 10px;border-radius:20px;font-weight:bold;font-size:12px}
 @media(max-width:450px){.logo{font-size:15px}header button{padding:9px;font-size:12px}.toprow{font-size:13px}}
+
 #userBar {
-  display: flex;
-  align-items: center;
-  gap: 5px;
+  display:flex;
+  align-items:center;
+  gap:5px;
 }
 #userBar button {
-  font-size: 12px;
-  padding: 9px 7px;
+  font-size:12px;
+  padding:9px 7px;
 }
 #headerBalance {
-  font-weight: bold;
+  font-weight:bold;
+}
+
+/* GIAO DIỆN ĐĂNG NHẬP / ĐĂNG KÝ */
+#authArea {
+  max-width:430px;
+  margin:20px auto;
+  padding:24px 18px;
+  border:1px solid #d6a83f;
+  border-radius:18px;
+  background:linear-gradient(145deg,#17243b,#0c1424);
+  box-shadow:0 8px 28px #0008;
+  text-align:center;
+}
+#authArea h3 {
+  color:#ffd66b;
+  font-size:22px;
+  margin:4px 0 8px;
+}
+#authArea input {
+  width:100%;
+  margin:9px 0;
+  padding:14px;
+  border:1px solid #52627b;
+  border-radius:10px;
+  background:#080f1d;
+  color:white;
+  font-size:15px;
+}
+#authArea input:focus {
+  outline:none;
+  border-color:#ffd15c;
+  box-shadow:0 0 8px #ffd15c55;
+}
+#authArea button {
+  width:100%;
+  margin-top:10px;
+  padding:13px;
+  border-radius:10px;
+  font-weight:bold;
+}
+
+/* GIAO DIỆN NẠP TIỀN */
+.topupBox {
+  max-width:430px;
+  margin:20px auto;
+  padding:22px 16px;
+  text-align:center;
+  border:1px solid #d6a83f;
+  border-radius:18px;
+  background:linear-gradient(145deg,#17243b,#0c1424);
+}
+.topupBox h3 {
+  color:#ffd66b;
+}
+.topupQR {
+  display:block;
+  width:100%;
+  max-width:280px;
+  margin:18px auto;
+  padding:8px;
+  border-radius:14px;
+  background:white;
+}
+.topupNote {
+  color:#ffd66b;
+  line-height:1.6;
 }
 </style>
-</head>
+</head>```
 
 <body>
 
@@ -80,8 +147,8 @@ footer{text-align:center;color:#9aa8bb;padding:20px}
     <button class="secondary" onclick="go('account')">
       👤 <span id="headerUsername">Tài khoản</span>
     </button>
-    <button onclick="go('account')">
-      💰 <span id="headerBalance">0đ</span>
+    <button onclick="go('topup')">
+  💰 <span id="headerBalance">0đ</span>
     </button>
   </div>
 
@@ -224,7 +291,28 @@ footer{text-align:center;color:#9aa8bb;padding:20px}
  <h2 class="title">📦 LỊCH SỬ MUA NICK</h2>
  <div id="purchaseList"></div>
 </section>
+<section id="topup" class="hidden">
+  <h2 class="title">💰 NẠP TIỀN</h2>
 
+  <div class="panel topupBox">
+    <h3>QUÉT MÃ QR ZALOPAY</h3>
+    <p>Quét mã QR bên dưới để chuyển tiền nạp vào tài khoản shop.</p>
+
+    <img
+      src="zalopay-qr.jpg"
+      alt="Mã QR ZaloPay"
+      class="topupQR"
+    >
+
+    <p class="topupNote">
+      Sau khi chuyển khoản, vui lòng liên hệ shop để xác nhận giao dịch.
+    </p>
+
+    <button onclick="go('account')" class="secondary">
+      ← QUAY LẠI TÀI KHOẢN
+    </button>
+  </div>
+</section>
 <section id="admin" class="hidden">
  <div id="adminDenied" class="panel hidden">
   <h2>⛔ KHÔNG CÓ QUYỀN TRUY CẬP</h2>
