@@ -53,7 +53,12 @@ small{color:var(--muted)}
 .wood-board{margin:22px 0 26px;padding:22px;border:8px ridge #8b5529;border-radius:12px;background:repeating-linear-gradient(0deg,#70421f 0,#70421f 12px,#80502a 13px,#80502a 25px);box-shadow:0 8px 20px #0008, inset 0 0 20px #2c1709;color:#fff3d7}
 .wood-board h2{text-align:center;color:#ffe0a0;text-shadow:2px 2px 3px #3b1c08}
 .wood-board ul{margin:0;padding-left:23px;line-height:1.9;font-weight:bold}
-.layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:16px;align-items:start;margin:20px 0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;margin:20px 0}
+.menu-toggle{width:42px;height:42px;padding:0;font-size:24px;line-height:1;background:#1a2d49;border:1px solid #3a5c84;border-radius:10px}
+.menu-drawer{position:fixed;top:76px;right:12px;z-index:30;width:min(285px,calc(100vw - 24px));background:#101d32;border:1px solid #3d6592;border-radius:14px;padding:13px;box-shadow:0 12px 35px #000b}
+.menu-drawer h3{text-align:center;color:#72bdff;margin:2px 0 12px}
+.menu-drawer .menu-link{display:block;width:100%;text-align:left;margin:7px 0;background:#1a2d49;padding:11px 10px;font-size:13px}
+.menu-drawer .menu-link:hover{background:#24466f}
 .menu-box{background:#101d32;border:1px solid #315078;border-radius:14px;padding:13px;position:sticky;top:88px}
 .menu-box h3{text-align:center;color:#72bdff;margin:2px 0 12px}
 .menu-link{display:block;width:100%;text-align:left;margin:7px 0;background:#1a2d49;padding:11px 10px;font-size:13px}
@@ -73,9 +78,6 @@ small{color:var(--muted)}
  .top{align-items:flex-start;flex-direction:column}
  .nav{width:100%}.nav button{flex:1}
  .layout{grid-template-columns:1fr}
- .menu-box{position:static}
- .menu-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
- .menu-link{margin:0}
 }
 </style>
 </head>
@@ -83,11 +85,24 @@ small{color:var(--muted)}
 <header><div class="wrap top">
   <div class="brand">◆ SHOPMINHTHESPIKE</div>
   <div class="nav">
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Mở menu" aria-expanded="false">☰</button>
     <button class="secondary" id="homeBtn">Cửa hàng</button>
     <button id="authBtn">Đăng nhập</button>
     <button class="secondary hidden" id="logoutBtn">Đăng xuất</button>
   </div>
 </div></header>
+
+<div id="menuDrawer" class="menu-drawer hidden">
+  <h3>☰ MENU</h3>
+  <button class="menu-link" type="button" onclick="goTo('shopSection')">Mua Tài Khoản</button>
+  <button class="menu-link" type="button" onclick="goTo('accountPanel')">Lịch Sử Mua Nick ›</button>
+  <button class="menu-link" type="button" onclick="goTo('serviceSection')">Đơn Dịch Vụ Khác ›</button>
+  <button class="menu-link" type="button" onclick="goTo('accountPanel')">Lịch Sử Giao Dịch</button>
+  <button class="menu-link" type="button" onclick="goTo('paymentSection')">Nạp Tiền Tài Khoản</button>
+  <button class="menu-link" type="button" onclick="goTo('paymentSection')">Thẻ Cào</button>
+  <button class="menu-link" type="button" onclick="goTo('paymentSection')">Ngân Hàng</button>
+  <button class="menu-link" type="button" onclick="goTo('accountPanel')">Thông Tin Tài Khoản</button>
+</div>
 
 <main>
   <section class="hero">
@@ -122,20 +137,6 @@ small{color:var(--muted)}
   </section>
 
   <div class="layout">
-    <aside class="menu-box">
-      <h3>☰ MENU</h3>
-      <div class="menu-items">
-        <button class="menu-link" type="button" onclick="goTo('shopSection')">Mua Tài Khoản</button>
-        <button class="menu-link" type="button" onclick="goTo('accountPanel')">Lịch Sử Mua Nick ›</button>
-        <button class="menu-link" type="button" onclick="goTo('serviceSection')">Đơn Dịch Vụ Khác ›</button>
-        <button class="menu-link" type="button" onclick="goTo('accountPanel')">Lịch Sử Giao Dịch</button>
-        <button class="menu-link" type="button" onclick="goTo('paymentSection')">Nạp Tiền Tài Khoản</button>
-        <button class="menu-link" type="button" onclick="goTo('paymentSection')">Thẻ Cào</button>
-        <button class="menu-link" type="button" onclick="goTo('paymentSection')">Ngân Hàng</button>
-        <button class="menu-link" type="button" onclick="goTo('accountPanel')">Thông Tin Tài Khoản</button>
-      </div>
-    </aside>
-
     <div>
       <section id="serviceSection" class="service-section">
         <h2>🛠️ DỊCH VỤ CÀY THUÊ</h2>
@@ -277,8 +278,21 @@ const normalizeName = s => s.trim().toLowerCase();
 
 function goTo(id) {
   const target = $(id);
+  $("menuDrawer").classList.add("hidden");
+  $("menuToggle").setAttribute("aria-expanded","false");
   if (target) target.scrollIntoView({behavior:"smooth",block:"start"});
 }
+$("menuToggle").onclick = () => {
+  const opening = $("menuDrawer").classList.contains("hidden");
+  $("menuDrawer").classList.toggle("hidden",!opening);
+  $("menuToggle").setAttribute("aria-expanded",String(opening));
+};
+document.addEventListener("click", event => {
+  if (!$("menuDrawer").contains(event.target) && !$("menuToggle").contains(event.target)) {
+    $("menuDrawer").classList.add("hidden");
+    $("menuToggle").setAttribute("aria-expanded","false");
+  }
+});
 function chooseService(name, cardId) {
   chosenServiceName = name;
   $("chosenService").textContent = "Đã chọn: " + name;
