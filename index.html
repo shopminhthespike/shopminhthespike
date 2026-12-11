@@ -302,5 +302,67 @@ db.collection("products").orderBy("createdAt","desc").onSnapshot(snapshot => {
   }
 }
 </style>
+<script>
+const ADMIN_TOPUP_UID = "Gz4WdBcfIpfw8xxb28fqBa9Wlpc2";
+
+auth.onAuthStateChanged(user => {
+  const adminBox = document.getElementById("topupAdmin");
+  if (adminBox) {
+    adminBox.style.display =
+      user && user.uid === ADMIN_TOPUP_UID ? "block" : "none";
+  }
+});
+
+db.collection("topups")
+  .orderBy("amount", "desc")
+  .onSnapshot(snapshot => {
+    const list = document.getElementById("topupList");
+    if (!list) return;
+
+    if (snapshot.empty) {
+      list.innerHTML = "Chưa có dữ liệu TOP NẠP.";
+      return;
+    }
+
+    list.innerHTML = snapshot.docs.map((doc, index) => {
+      const data = doc.data();
+      const medals = ["🥇", "🥈", "🥉"];
+      return `
+        <div style="padding:12px;margin:8px 0;background:#172b48;border-radius:10px;display:flex;justify-content:space-between;color:white">
+          <span>${medals[index] || "🏅"} ${data.name}</span>
+          <strong style="color:#55dfff">${Number(data.amount).toLocaleString("vi-VN")}đ</strong>
+        </div>`;
+    }).join("");
+  });
+
+window.addTopup = async function() {
+  if (!currentUser || currentUser.uid !== ADMIN_TOPUP_UID) {
+    alert("Bạn không có quyền Admin!");
+    return;
+  }
+
+  const name = document.getElementById("topupName").value.trim();
+  const amount = Number(document.getElementById("topupAmount").value);
+
+  if (!name || !Number.isFinite(amount) || amount <= 0) {
+    alert("Hãy nhập tên và số tiền hợp lệ!");
+    return;
+  }
+
+  try {
+    await db.collection("topups").add({
+      name: name,
+      amount: amount,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    document.getElementById("topupName").value = "";
+    document.getElementById("topupAmount").value = "";
+    alert("Đã thêm TOP NẠP!");
+  } catch (error) {
+    alert("Lỗi: " + error.message);
+  }
+};
+    </script>
 </body>
 </html>
