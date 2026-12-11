@@ -927,6 +927,7 @@ document.getElementById("pImageUrl").addEventListener("input",e=>{
 
 async function addProduct(){
  if(!isAdmin())return msg("Bạn không có quyền quản trị.");
+
  const name=document.getElementById("pName").value.trim();
  const price=Number(document.getElementById("pPrice").value);
  const category=document.getElementById("pCategory").value;
@@ -934,22 +935,59 @@ async function addProduct(){
  const imageUrl=document.getElementById("pImageUrl").value.trim();
  const stockAvailable=Number(document.getElementById("pStock").value||0);
  const stockSold=Number(document.getElementById("pSold").value||0);
- if(!name||!Number.isFinite(price)||price<0)return msg("Nhập tên và giá hợp lệ.");
- if(!Number.isInteger(stockAvailable)||stockAvailable<0||!Number.isInteger(stockSold)||stockSold<0)return msg("Số lượng không hợp lệ.");
- if(imageUrl&&!/^https:\/\//i.test(imageUrl))return msg("Đường dẫn ảnh cần HTTPS.");
+
+ const accountUsername=document.getElementById("pAccountUsername").value.trim();
+ const accountPassword=document.getElementById("pAccountPassword").value;
+
+ if(!name||!Number.isFinite(price)||price<0)
+  return msg("Nhập tên và giá hợp lệ.");
+
+ if(!Number.isInteger(stockAvailable)||stockAvailable<0||
+    !Number.isInteger(stockSold)||stockSold<0)
+  return msg("Số lượng không hợp lệ.");
+
+ if(stockAvailable>0&&(!accountUsername||!accountPassword))
+  return msg("Hãy nhập tài khoản và mật khẩu game.");
+
+ if(imageUrl&&!/^https:\/\//i.test(imageUrl))
+  return msg("Đường dẫn ảnh cần HTTPS.");
+
  try{
-  await db.collection("products").add({
+  const productRef=db.collection("products").doc();
+  const secretRef=db.collection("productSecrets").doc(productRef.id);
+  const batch=db.batch();
+
+  batch.set(productRef,{
    name,price,category,description,imageUrl,
    stockAvailable,stockSold,
    status:stockAvailable>0?"available":"sold",
    createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
-  msg("Đã thêm sản phẩm.");
-  ["pName","pPrice","pDesc","pImageUrl","pStock","pSold"].forEach(id=>document.getElementById(id).value="");
+
+  batch.set(secretRef,{
+   accountUsername,
+   accountPassword,
+   productId:productRef.id,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+
+  await batch.commit();
+
+  msg("Đã thêm sản phẩm và thông tin tài khoản.");
+
+  [
+   "pName","pPrice","pDesc","pImageUrl","pStock","pSold",
+   "pAccountUsername","pAccountPassword"
+  ].forEach(id=>document.getElementById(id).value="");
+
   document.getElementById("pPreview").classList.add("hidden");
+
   loadAdminProducts();
   loadProducts();
- }catch(e){msg("Không thêm được: "+e.message)}
+
+ }catch(e){
+  msg("Không thêm được: "+e.message);
+ }
 }
 
 async function loadAdminProducts(){
