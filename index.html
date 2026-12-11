@@ -451,22 +451,76 @@ async function logout(){
  go("home");
 }
 
-auth.onAuthStateChanged(user=>{
- currentUser=user;
 
- document.getElementById("authArea").classList.toggle("hidden",!!user);
- document.getElementById("loggedArea").classList.toggle("hidden",!user);
- document.getElementById("myEmail").textContent=user?.email||"";
+let balanceListener = null;
 
- document.getElementById("adminMenu").classList.toggle("hidden",!isAdmin());
+auth.onAuthStateChanged(async user => {
+  currentUser = user;
 
- document.getElementById("accountRole").textContent=
-  isAdmin()?"👑 ADMIN SHOP":"Khách hàng";
+  document.getElementById("authArea").classList.toggle("hidden", !!user);
+  document.getElementById("loggedArea").classList.toggle("hidden", !user);
+  document.getElementById("guestBar").classList.toggle("hidden", !!user);
+  document.getElementById("userBar").classList.toggle("hidden", !user);
 
- if(document.getElementById("admin").classList.contains("hidden")===false){
-  loadAdmin();
- }
+  document.getElementById("myEmail").textContent = user?.email || "";
+  document.getElementById("adminMenu").classList.toggle("hidden", !isAdmin());
+
+  document.getElementById("accountRole").textContent =
+    isAdmin() ? "👑 ADMIN SHOP" : "Khách hàng";
+
+  if (balanceListener) {
+    balanceListener();
+    balanceListener = null;
+  }
+
+  if (!user) {
+    document.getElementById("headerUsername").textContent = "Tài khoản";
+    document.getElementById("headerBalance").textContent = "0đ";
+    return;
+  }
+
+  const username = user.displayName || user.email.split("@")[0];
+  const userRef = db.collection("users").doc(user.uid);
+
+  document.getElementById("headerUsername").textContent = username;
+
+  try {
+    const profile = await userRef.get();
+
+    if (!profile.exists) {
+      await userRef.set({
+        email: user.email,
+        username: username,
+        balance: 0,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    }
+
+    balanceListener = userRef.onSnapshot(doc => {
+      if (!doc.exists) return;
+
+      const data = doc.data();
+
+      document.getElementById("headerUsername").textContent =
+        data.username || username;
+
+      document.getElementById("headerBalance").textContent =
+        money(data.balance || 0);
+    }, error => {
+      console.error(error);
+      toast("Không tải được số dư!");
+    });
+
+  } catch (error) {
+    console.error(error);
+    toast("Lỗi tải thông tin tài khoản!");
+  }
+
+  if (!document.getElementById("admin").classList.contains("hidden")) {
+    loadAdmin();
+  }
 });
+
 
 // SẢN PHẨM
 async function loadProducts(category){
