@@ -120,7 +120,9 @@ const $ = id => document.getElementById(id);
 const usernamePattern = /^[a-z0-9._-]{3,24}$/;
 const normalizeName = s => s.trim().toLowerCase();
 function internalEmail(name) {
-  return normalizeName(name) + "@" + firebaseConfig.projectId + ".users.shopminhthespike.invalid";
+  const username = normalizeName(name);
+  if (username === "phanvonhatminh1") return "phanvonhatminh1@gmail.com";
+  return username + "@" + firebaseConfig.projectId + ".users.shopminhthespike.invalid";
 }
 function money(n) {
   return new Intl.NumberFormat("vi-VN").format(Number(n) || 0) + " đ";
