@@ -45,7 +45,7 @@ small{color:var(--muted)}.adminbox{border:1px solid #376ba8;background:#0d1e35;b
     <div class="kicker">THE SPIKE CROSS • GAMING STORE</div>
     <h1>SHOPMINHTHESPIKE</h1>
     <p class="muted">Cửa hàng tài khoản game và thông tin sản phẩm. Chọn sản phẩm để xem chi tiết và liên hệ.</p>
-    <div class="row"><span class="pill">Giao diện gaming</span><span class="pill">Tài khoản thành viên</span><span class="pill">Quản lý bởi Admin</span></div>
+    <div class="row"><span class="pill">nếu gặp lỗi thì liên hệ cho admin</span><span class="pill">zalo 0383511257</span><span class="pill">phục vụ 24/24</span></div>
   </section>
 
   <section id="authPanel" class="panel modal hidden">
@@ -153,7 +153,7 @@ $("authForm").onsubmit = async e => {
   $("authSubmit").disabled = true;
   $("authMsg").textContent = "Đang xử lý…";
   try {
-    const email = internalEmail(name);
+    const email = name.includes("@") ? name.trim().toLowerCase() : internalEmail(name);
     if (registerMode) {
       const credential = await auth.createUserWithEmailAndPassword(email, pass);
       await credential.user.updateProfile({displayName:name});
