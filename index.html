@@ -1,7 +1,110 @@
 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>SHOPMINHTHESPIKE</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d18;color:#fff;
+ font-family:Arial,sans-serif
+}
+header{
+ background:#101a2d;padding:15px;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;flex-wrap:wrap;border-bottom:1px solid #263653;
+ position:sticky;top:0;z-index:10
+}
+.logo{font-size:19px;font-weight:bold;color:#52c8ff}
+button{
+ border:0;border-radius:9px;padding:11px 15px;
+ background:linear-gradient(135deg,#168cff,#654bff);
+ color:white;font-weight:bold;cursor:pointer;margin:3px
+}
+button:disabled{opacity:.5}
+input,select,textarea{
+ width:100%;padding:12px;margin:7px 0;
+ border-radius:8px;border:1px solid #34445f;
+ background:#0c1525;color:white
+}
+nav{
+ display:flex;gap:7px;overflow-x:auto;padding:10px;
+ background:#111c30
+}
+nav button{white-space:nowrap;background:#263753}
+main{max-width:1000px;margin:auto;padding:15px}
+section{margin-bottom:20px}
+.hidden{display:none!important}
+.hero{
+ text-align:center;padding:35px 15px;border-radius:18px;
+ background:linear-gradient(135deg,#102d52,#28205b);
+ border:1px solid #34517c
+}
+.hero h1{font-size:30px;color:#58d4ff}
+.badge{
+ display:inline-block;padding:7px 13px;border-radius:30px;
+ background:#173e65;color:#7cdbff;font-size:12px
+}
+.panel,.card{
+ background:#111d31;border:1px solid #283b5b;
+ border-radius:13px;padding:15px;margin:12px 0
+}
+.title{color:#62caff;margin-top:25px}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:12px
+}
+.price{color:#55d8a1;font-weight:bold;font-size:19px}
+.muted{color:#9aabc4;font-size:13px}
+.item{
+ background:#172640;padding:12px;border-radius:10px;margin:9px 0
+}
+.status{color:#ffd36a;font-weight:bold}
+footer{text-align:center;padding:25px;color:#8293ad}
+#notice{
+ position:fixed;inset:0;background:#000b;z-index:50;
+ display:flex;align-items:center;justify-content:center;padding:20px
+}
+.notice-box{
+ max-width:420px;width:100%;padding:25px;
+ background:#14233b;border:1px solid #3988c8;
+ border-radius:17px;text-align:center
+}
+#message{
+ position:fixed;bottom:15px;left:50%;transform:translateX(-50%);
+ background:#243c5c;padding:12px 18px;border-radius:10px;
+ display:none;z-index:100;max-width:90%;text-align:center
+}
+a{color:#62caff}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">⚡ SHOPMINHTHESPIKE</div>
+ <div id="userBar">
+  <button onclick="showAuth()">ĐĂNG NHẬP</button>
+ </div>
+</header>
+
+<nav>
+ <button onclick="go('home')">🏠 Trang chủ</button>
+ <button onclick="go('top')">🏆 TOP NẠP</button>
+ <button onclick="go('products')">🛒 Cửa hàng</button>
+ <button onclick="go('services')">🎮 Dịch vụ</button>
+ <button onclick="go('account')">👤 Tài khoản</button>
+ <button onclick="go('history')">📋 Đơn hàng</button>
+ <button onclick="go('topup')">💳 Nạp tiền</button>
+ <button onclick="go('admin')">⚙️ Quản trị</button>
+</nav>
+
 <main>
 
-<!-- TRANG CHỦ -->
 <section id="home">
  <div class="hero">
   <span class="badge">SHOP GAME THE SPIKE</span>
@@ -15,24 +118,22 @@
 
  <div class="panel">
   <h2 class="title">🏆 TOP NẠP NỔI BẬT</h2>
-  <div id="homeTop">Đang tải TOP...</div>
+  <div id="homeTop">Đang tải...</div>
  </div>
 
  <h2 class="title">🔥 DỊCH VỤ CỦA SHOP</h2>
  <div class="grid">
-  <div class="service-card">
+  <div class="card">
    <h3>⚽ CÀY BALL</h3>
    <p>Nhận cày Ball theo yêu cầu.</p>
    <button onclick="go('services')">ĐẶT NGAY</button>
   </div>
-
-  <div class="service-card">
+  <div class="card">
    <h3>💰 CÀY VÀNG</h3>
    <p>Nhận cày vàng cho tài khoản.</p>
    <button onclick="go('services')">ĐẶT NGAY</button>
   </div>
-
-  <div class="service-card">
+  <div class="card">
    <h3>⭐ CÀY EXP</h3>
    <p>Hỗ trợ tăng EXP tài khoản.</p>
    <button onclick="go('services')">ĐẶT NGAY</button>
@@ -40,12 +141,485 @@
  </div>
 </section>
 
-<!-- TOP NẠP -->
 <section id="top" class="hidden">
  <h2 class="title">🏆 TOP NẠP</h2>
+ <div class="panel" id="topList">Đang tải...</div>
+</section>
+
+<section id="products" class="hidden">
+ <h2 class="title">🛒 CỬA HÀNG</h2>
+ <div id="productList">Đang tải sản phẩm...</div>
+</section>
+
+<section id="services" class="hidden">
+ <h2 class="title">🎮 DỊCH VỤ CÀY THUÊ</h2>
+ <div class="grid">
+  <div class="card">
+   <h3>⚽ Cày Ball</h3>
+   <p>Đặt yêu cầu cày Ball.</p>
+   <button onclick="orderService('Cày Ball')">ĐẶT DỊCH VỤ</button>
+  </div>
+  <div class="card">
+   <h3>💰 Cày Vàng</h3>
+   <p>Đặt yêu cầu cày Vàng.</p>
+   <button onclick="orderService('Cày Vàng')">ĐẶT DỊCH VỤ</button>
+  </div>
+  <div class="card">
+   <h3>⭐ Cày EXP</h3>
+   <p>Đặt yêu cầu cày EXP.</p>
+   <button onclick="orderService('Cày EXP')">ĐẶT DỊCH VỤ</button>
+  </div>
+ </div>
+</section>
+
+<section id="account" class="hidden">
+ <h2 class="title">👤 TÀI KHOẢN</h2>
+ <div class="panel" id="accountInfo">Vui lòng đăng nhập.</div>
+</section>
+
+<section id="history" class="hidden">
+ <h2 class="title">📋 LỊCH SỬ ĐƠN HÀNG</h2>
+ <div class="panel" id="historyList">Vui lòng đăng nhập.</div>
+</section>
+
+<section id="topup" class="hidden">
+ <h2 class="title">💳 NẠP TIỀN</h2>
  <div class="panel">
-  <div id="topList">Đang tải TOP...</div>
+  <p>Nhập số tiền muốn nạp:</p>
+  <input id="topupAmount" type="number" min="1000" placeholder="Ví dụ: 50000">
+  <input id="topupNote" placeholder="Nội dung chuyển khoản">
+  <p class="muted">Sau khi gửi yêu cầu, hãy liên hệ shop để xác nhận chuyển khoản.</p>
+  <button onclick="requestTopup()">GỬI YÊU CẦU NẠP</button>
+  <p id="topupResult"></p>
+ </div>
+</section>
+
+<section id="admin" class="hidden">
+ <h2 class="title">⚙️ QUẢN TRỊ</h2>
+ <div class="panel">
+  <h3>Thêm sản phẩm</h3>
+  <input id="pName" placeholder="Tên sản phẩm">
+  <input id="pPrice" type="number" placeholder="Giá tiền">
+  <textarea id="pDesc" placeholder="Mô tả sản phẩm"></textarea>
+  <button onclick="addProduct()">THÊM SẢN PHẨM</button>
+ </div>
+ <div class="panel">
+  <h3>Danh sách đơn hàng</h3>
+  <div id="adminOrders">Đang tải...</div>
+ </div>
+ <div class="panel">
+  <h3>Yêu cầu nạp tiền</h3>
+  <div id="adminTopups">Đang tải...</div>
  </div>
 </section>
 
 </main>
+
+<footer>
+ SHOPMINHTHESPIKE<br>
+ Liên hệ Zalo: 0383511257
+</footer>
+
+<div id="notice">
+ <div class="notice-box">
+  <h2>📢 THÔNG BÁO</h2>
+  <h3>Chào mừng bạn đến với SHOPMINHTHESPIKE</h3>
+  <p>Shop chuyên bán Acc Game The Spike từ acc thường đến VIP.</p>
+  <p>Nhận cày Ball + Vàng giá tốt, tặng EXP.</p>
+  <p>Trao đổi liên hệ Zalo: 0383511257</p>
+  <button onclick="closeNotice()">ĐÃ HIỂU</button>
+ </div>
+</div>
+
+<div id="message"></div>
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+// FIREBASE CONFIG
+const firebaseConfig = {
+ apiKey: "AIzaSyCmWuAMPsitjP1WlLiEjw1sBJqe8OG5oFw",
+ authDomain: "shopminhthespike-38224.firebaseapp.com",
+ databaseURL: "https://shopminhthespike-38224-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId: "shopminhthespike-38224",
+ storageBucket: "shopminhthespike-38224.firebasestorage.app",
+ messagingSenderId: "287173634301",
+ appId: "1:287173634301:web:c1ef3d8335910ba4dff694",
+ measurementId: "G-PZ9R2M725D"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+// THAY EMAIL QUẢN TRỊ BẰNG EMAIL CỦA BẠN
+const ADMIN_EMAIL = "THAY_EMAIL_ADMIN_CUA_BAN";
+
+let currentUser = null;
+let currentBalance = 0;
+
+function msg(t){
+ const e=document.getElementById("message");
+ e.textContent=t;
+ e.style.display="block";
+ setTimeout(()=>e.style.display="none",3000);
+}
+
+function closeNotice(){
+ document.getElementById("notice").style.display="none";
+}
+
+function go(id){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ const page=document.getElementById(id);
+ if(page) page.classList.remove("hidden");
+
+ if(id==="top") loadTop();
+ if(id==="products") loadProducts();
+ if(id==="account") loadAccount();
+ if(id==="history") loadHistory();
+ if(id==="admin") loadAdmin();
+}
+
+function showAuth(){
+ const choice=prompt("Nhập 1 để đăng nhập, 2 để đăng ký, 3 để quên mật khẩu");
+ if(choice==="1") login();
+ if(choice==="2") register();
+ if(choice==="3") resetPassword();
+}
+
+async function login(){
+ const email=prompt("Nhập email:");
+ if(!email)return;
+ const password=prompt("Nhập mật khẩu:");
+ if(!password)return;
+
+ try{
+  await auth.signInWithEmailAndPassword(email,password);
+  msg("Đăng nhập thành công!");
+ }catch(e){msg(e.message);}
+}
+
+async function register(){
+ const email=prompt("Nhập email:");
+ if(!email)return;
+ const password=prompt("Tạo mật khẩu (ít nhất 6 ký tự):");
+ if(!password)return;
+
+ try{
+  const result=await auth.createUserWithEmailAndPassword(email,password);
+  await db.collection("users").doc(result.user.uid).set({
+   email:email,
+   balance:0,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  msg("Đăng ký thành công!");
+ }catch(e){msg(e.message);}
+}
+
+async function resetPassword(){
+ const email=prompt("Nhập email tài khoản:");
+ if(!email)return;
+ try{
+  await auth.sendPasswordResetEmail(email);
+  msg("Đã gửi email đặt lại mật khẩu.");
+ }catch(e){msg(e.message);}
+}
+
+async function logout(){
+ await auth.signOut();
+ msg("Đã đăng xuất.");
+}
+
+auth.onAuthStateChanged(async user=>{
+ currentUser=user;
+ const bar=document.getElementById("userBar");
+
+ if(user){
+  bar.innerHTML=`
+   <span id="headerBalance">Đang tải số dư...</span>
+   <button onclick="logout()">ĐĂNG XUẤT</button>
+  `;
+
+  db.collection("users").doc(user.uid).onSnapshot(doc=>{
+   currentBalance=doc.exists?Number(doc.data().balance||0):0;
+   const b=document.getElementById("headerBalance");
+   if(b)b.textContent="💰 "+currentBalance.toLocaleString("vi-VN")+"đ";
+  });
+
+  if(user.email===ADMIN_EMAIL){
+   msg("Xin chào quản trị viên!");
+  }
+ }else{
+  bar.innerHTML='<button onclick="showAuth()">ĐĂNG NHẬP</button>';
+  currentBalance=0;
+ }
+});
+
+async function loadProducts(){
+ const box=document.getElementById("productList");
+ box.innerHTML="Đang tải sản phẩm...";
+
+ try{
+  const snap=await db.collection("products").get();
+  if(snap.empty){
+   box.innerHTML="<p>Shop chưa có sản phẩm.</p>";
+   return;
+  }
+
+  box.innerHTML="";
+  snap.forEach(doc=>{
+   const p=doc.data();
+   const div=document.createElement("div");
+   div.className="card";
+   const h=document.createElement("h3");
+   h.textContent=p.name||"Sản phẩm";
+   const d=document.createElement("p");
+   d.textContent=p.description||"";
+   const price=document.createElement("p");
+   price.className="price";
+   price.textContent=Number(p.price||0).toLocaleString("vi-VN")+"đ";
+   const btn=document.createElement("button");
+   btn.textContent="MUA NGAY";
+   btn.onclick=()=>buyProduct(doc.id,p.name,p.price);
+   div.append(h,d,price,btn);
+   box.appendChild(div);
+  });
+ }catch(e){box.textContent="Lỗi tải sản phẩm: "+e.message;}
+}
+
+async function buyProduct(id,name,price){
+ if(!currentUser){msg("Bạn cần đăng nhập trước.");return;}
+ if(!confirm("Bạn muốn đặt mua "+name+"?"))return;
+
+ try{
+  await db.collection("orders").add({
+   uid:currentUser.uid,
+   email:currentUser.email,
+   productId:id,
+   productName:name,
+   price:Number(price||0),
+   type:"product",
+   status:"Chờ xác nhận",
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  msg("Đã gửi đơn hàng. Shop sẽ liên hệ xác nhận.");
+ }catch(e){msg(e.message);}
+}
+
+async function orderService(name){
+ if(!currentUser){msg("Bạn cần đăng nhập trước.");return;}
+ const note=prompt("Nhập thông tin yêu cầu dịch vụ:");
+ if(note===null)return;
+
+ try{
+  await db.collection("orders").add({
+   uid:currentUser.uid,
+   email:currentUser.email,
+   service:name,
+   note:note,
+   type:"service",
+   status:"Chờ xác nhận",
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  msg("Đã gửi yêu cầu dịch vụ!");
+ }catch(e){msg(e.message);}
+}
+
+async function loadAccount(){
+ const box=document.getElementById("accountInfo");
+ if(!currentUser){
+  box.textContent="Vui lòng đăng nhập.";
+  return;
+ }
+ box.innerHTML="";
+ const email=document.createElement("p");
+ email.textContent="Email: "+currentUser.email;
+ const balance=document.createElement("p");
+ balance.textContent="Số dư: "+currentBalance.toLocaleString("vi-VN")+"đ";
+ box.append(email,balance);
+}
+
+async function loadHistory(){
+ const box=document.getElementById("historyList");
+ if(!currentUser){box.textContent="Vui lòng đăng nhập.";return;}
+ box.textContent="Đang tải...";
+
+ try{
+  const snap=await db.collection("orders")
+   .where("uid","==",currentUser.uid).get();
+
+  if(snap.empty){box.textContent="Bạn chưa có đơn hàng.";return;}
+  box.innerHTML="";
+
+  snap.forEach(doc=>{
+   const x=doc.data();
+   const div=document.createElement("div");
+   div.className="item";
+   const name=document.createElement("b");
+   name.textContent=x.productName||x.service||"Đơn hàng";
+   const status=document.createElement("p");
+   status.className="status";
+   status.textContent="Trạng thái: "+(x.status||"Đang xử lý");
+   const date=document.createElement("p");
+   date.className="muted";
+   date.textContent=x.createdAt?.toDate?.().toLocaleString("vi-VN")||"";
+   div.append(name,status,date);
+   box.appendChild(div);
+  });
+ }catch(e){box.textContent=e.message;}
+}
+
+async function requestTopup(){
+ if(!currentUser){msg("Bạn cần đăng nhập.");return;}
+
+ const amount=Number(document.getElementById("topupAmount").value);
+ const note=document.getElementById("topupNote").value.trim();
+
+ if(!Number.isFinite(amount)||amount<1000){
+  msg("Số tiền tối thiểu là 1.000đ.");return;
+ }
+
+ try{
+  await db.collection("topups").add({
+   uid:currentUser.uid,
+   email:currentUser.email,
+   amount:amount,
+   note:note,
+   status:"Chờ xác nhận",
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  document.getElementById("topupResult").textContent="Đã gửi yêu cầu nạp tiền.";
+  msg("Gửi yêu cầu thành công!");
+ }catch(e){msg(e.message);}
+}
+
+async function loadTop(){
+ const box=document.getElementById("topList");
+ const home=document.getElementById("homeTop");
+ box.textContent="Đang tải...";
+ home.textContent="Đang tải...";
+
+ try{
+  const snap=await db.collection("top").orderBy("amount","desc").limit(10).get();
+  if(snap.empty){
+   box.textContent="Chưa có dữ liệu TOP NẠP.";
+   home.textContent="Chưa có dữ liệu TOP NẠP.";
+   return;
+  }
+
+  let html="";
+  let i=1;
+  snap.forEach(doc=>{
+   const x=doc.data();
+   html+=`<div class="item">🏅 TOP ${i++} — ${escapeText(x.name||"Khách hàng")} <b class="price">${Number(x.amount||0).toLocaleString("vi-VN")}đ</b></div>`;
+  });
+  box.innerHTML=html;
+  home.innerHTML=html;
+ }catch(e){
+  box.textContent="Chưa thể tải TOP NẠP.";
+  home.textContent="Chưa thể tải TOP NẠP.";
+ }
+}
+
+function escapeText(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function isAdmin(){
+ return currentUser&&currentUser.email===ADMIN_EMAIL;
+}
+
+async function addProduct(){
+ if(!isAdmin()){msg("Bạn không có quyền quản trị.");return;}
+
+ const name=document.getElementById("pName").value.trim();
+ const price=Number(document.getElementById("pPrice").value);
+ const description=document.getElementById("pDesc").value.trim();
+
+ if(!name||!Number.isFinite(price)||price<0){
+  msg("Vui lòng nhập tên và giá hợp lệ.");return;
+ }
+
+ try{
+  await db.collection("products").add({
+   name:name,price:price,description:description,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  msg("Đã thêm sản phẩm.");
+  loadProducts();
+ }catch(e){msg(e.message);}
+}
+
+async function loadAdmin(){
+ if(!isAdmin()){
+  document.getElementById("adminOrders").textContent="Bạn không có quyền quản trị.";
+  document.getElementById("adminTopups").textContent="";
+  return;
+ }
+
+ loadAdminOrders();
+ loadAdminTopups();
+}
+
+async function loadAdminOrders(){
+ const box=document.getElementById("adminOrders");
+ box.textContent="Đang tải...";
+
+ try{
+  const snap=await db.collection("orders").get();
+  box.innerHTML="";
+  if(snap.empty){box.textContent="Chưa có đơn hàng.";return;}
+
+  snap.forEach(doc=>{
+   const x=doc.data();
+   const div=document.createElement("div");
+   div.className="item";
+
+   const info=document.createElement("p");
+   info.textContent=(x.email||"Khách")+" — "+(x.productName||x.service||"Đơn hàng")+" — "+(x.status||"");
+   const btn=document.createElement("button");
+   btn.textContent="ĐÁNH DẤU ĐÃ XỬ LÝ";
+   btn.onclick=async()=>{
+    try{
+     await doc.ref.update({status:"Đã xử lý"});
+     msg("Đã cập nhật trạng thái.");
+     loadAdminOrders();
+    }catch(e){msg(e.message);}
+   };
+   div.append(info,btn);
+   box.appendChild(div);
+  });
+ }catch(e){box.textContent=e.message;}
+}
+
+async function loadAdminTopups(){
+ const box=document.getElementById("adminTopups");
+ box.textContent="Đang tải...";
+
+ try{
+  const snap=await db.collection("topups").get();
+  box.innerHTML="";
+  if(snap.empty){box.textContent="Chưa có yêu cầu nạp.";return;}
+
+  snap.forEach(doc=>{
+   const x=doc.data();
+   const div=document.createElement("div");
+   div.className="item";
+
+   const info=document.createElement("p");
+   info.textContent=(x.email||"Khách")+" — "+Number(x.amount||0).toLocaleString("vi-VN")+"đ — "+(x.status||"");
+   div.appendChild(info);
+   box.appendChild(div);
+  });
+ }catch(e){box.textContent=e.message;}
+}
+</script>
+
+</body>
+</html>
