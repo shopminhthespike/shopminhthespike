@@ -248,8 +248,12 @@ hr{border-color:#2a4263}
 <div id="authModal" class="hidden" style="position:fixed;inset:0;background:#000c;z-index:70;display:flex;align-items:center;justify-content:center;padding:18px">
  <div class="panel" style="width:100%;max-width:390px">
   <h2 id="authTitle">ĐĂNG NHẬP</h2>
-  <input id="authEmail" type="email" placeholder="Email">
+
+  <input id="authEmail" type="email" placeholder="Gmail">
+  <input id="authUsername" maxlength="30" placeholder="Tên đăng nhập" style="display:none">
   <input id="authPassword" type="password" placeholder="Mật khẩu">
+  <input id="authPasswordConfirm" type="password" placeholder="Nhập lại mật khẩu" style="display:none">
+
   <button id="authSubmit" onclick="submitAuth()">TIẾP TỤC</button>
   <button onclick="setAuthMode('login')">ĐĂNG NHẬP</button>
   <button onclick="setAuthMode('register')">ĐĂNG KÝ</button>
@@ -399,12 +403,21 @@ function closeAuth(){
 
 function setAuthMode(mode){
  authMode=mode;
+
  document.getElementById("authTitle").textContent=
   mode==="login"?"ĐĂNG NHẬP":
   mode==="register"?"ĐĂNG KÝ TÀI KHOẢN":"ĐẶT LẠI MẬT KHẨU";
 
+ document.getElementById("authUsername").style.display=
+  mode==="register"?"block":"none";
+
+ document.getElementById("authPasswordConfirm").style.display=
+  mode==="register"?"block":"none";
+
  document.getElementById("authPassword").style.display=
   mode==="reset"?"none":"block";
+
+ document.getElementById("authEmail").placeholder="Gmail";
 
  document.getElementById("authSubmit").textContent=
   mode==="login"?"ĐĂNG NHẬP":
@@ -414,20 +427,38 @@ function setAuthMode(mode){
 async function submitAuth(){
  const email=document.getElementById("authEmail").value.trim();
  const password=document.getElementById("authPassword").value;
+ const username=document.getElementById("authUsername").value.trim();
+ const confirmPassword=document.getElementById("authPasswordConfirm").value;
 
- if(!email)return msg("Hãy nhập email.");
+ if(!email)return msg("Hãy nhập Gmail.");
 
  try{
   if(authMode==="login"){
+   if(!password)return msg("Hãy nhập mật khẩu.");
+
    await auth.signInWithEmailAndPassword(email,password);
    closeAuth();
+
   }else if(authMode==="register"){
-   if(password.length<6)return msg("Mật khẩu cần ít nhất 6 ký tự.");
+
+   if(!username)return msg("Hãy nhập tên đăng nhập.");
+   if(username.length<3||username.length>30)
+    return msg("Tên đăng nhập cần từ 3 đến 30 ký tự.");
+
+   if(!/^[a-zA-Z0-9_]+$/.test(username))
+    return msg("Tên đăng nhập chỉ được dùng chữ, số và dấu gạch dưới.");
+
+   if(password.length<6)
+    return msg("Mật khẩu cần ít nhất 6 ký tự.");
+
+   if(password!==confirmPassword)
+    return msg("Hai mật khẩu không khớp.");
 
    const result=await auth.createUserWithEmailAndPassword(email,password);
+
    await db.collection("users").doc(result.user.uid).set({
     email:email,
-    displayName:email.split("@")[0],
+    displayName:username,
     balance:0,
     totalTopup:0,
     status:"active",
@@ -435,10 +466,13 @@ async function submitAuth(){
    });
 
    closeAuth();
+   msg("Đăng ký tài khoản thành công!");
+
   }else{
    await auth.sendPasswordResetEmail(email);
    msg("Đã gửi email đặt lại mật khẩu.");
   }
+
  }catch(e){
   msg(e.message);
  }
