@@ -1147,7 +1147,15 @@ async function loadAdminOrders(){
     select.appendChild(op);
    });
    const note=document.createElement("textarea");
-   note.placeholder="Ghi chú gửi khách";note.value=x.adminNote||"";
+note.placeholder="Ghi chú gửi khách";note.value=x.adminNote||"";
+   const accountUsername=document.createElement("input");
+accountUsername.placeholder="Tài khoản bàn giao cho khách";
+accountUsername.value=x.accountUsername||"";
+
+const accountPassword=document.createElement("input");
+accountPassword.type="text";
+accountPassword.placeholder="Mật khẩu bàn giao cho khách";
+accountPassword.value=x.accountPassword||"";
    const delivery=document.createElement("select");
    ["Chờ shop bàn giao","Đang bàn giao","Đã bàn giao"].forEach(v=>{
     const op=document.createElement("option");op.value=v;op.textContent=v;
