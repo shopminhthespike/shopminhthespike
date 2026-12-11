@@ -280,5 +280,27 @@ db.collection("products").orderBy("createdAt","desc").onSnapshot(snapshot => {
     <button onclick="document.getElementById('welcomePopup').remove()" style="background:#1677ed;color:white;border:0;border-radius:10px;padding:12px 25px;font-weight:bold">ĐÃ HIỂU</button>
   </div>
 </div>
+<h2 class="topup-title">🔥 TOP NẠP THÁNG 12 🔥</h2>
+
+<style>
+.topup-title {
+  text-align: center;
+  font-size: 25px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 8px #00aaff, 0 0 18px #007bff;
+  animation: glowTitle 1.8s ease-in-out infinite alternate;
+}
+@keyframes glowTitle {
+  from {
+    text-shadow: 0 0 8px #00aaff;
+    transform: scale(1);
+  }
+  to {
+    text-shadow: 0 0 18px #00c8ff, 0 0 30px #006eff;
+    transform: scale(1.04);
+  }
+}
+</style>
 </body>
 </html>
