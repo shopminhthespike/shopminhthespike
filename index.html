@@ -51,18 +51,43 @@ footer{text-align:center;color:#9aa8bb;padding:20px}
 .auth-buttons button{flex:1}
 .badge{display:inline-block;background:#e6b94d;color:#17120a;padding:5px 10px;border-radius:20px;font-weight:bold;font-size:12px}
 @media(max-width:450px){.logo{font-size:15px}header button{padding:9px;font-size:12px}.toprow{font-size:13px}}
+#userBar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+#userBar button {
+  font-size: 12px;
+  padding: 9px 7px;
+}
+#headerBalance {
+  font-weight: bold;
+}
 </style>
 </head>
 
 <body>
 
+
 <header>
- <div class="logo">👑 SHOPMINHTHESPIKE</div>
- <div>
-  <button onclick="go('account')">👤 ĐĂNG NHẬP</button>
+  <div class="logo">👑 SHOPMINHTHESPIKE</div>
+
+  <div id="guestBar">
+    <button onclick="go('account')">👤 ĐĂNG NHẬP</button>
+  </div>
+
+  <div id="userBar" class="hidden">
+    <button class="secondary" onclick="go('account')">
+      👤 <span id="headerUsername">Tài khoản</span>
+    </button>
+    <button onclick="go('account')">
+      💰 <span id="headerBalance">0đ</span>
+    </button>
+  </div>
+
   <button onclick="toggleMenu()">☰</button>
- </div>
 </header>
+
 
 <nav id="menu">
  <button onclick="go('home')">🏠 Trang chủ</button>
