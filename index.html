@@ -463,7 +463,7 @@ async function submitAuth(){
  if(!email)return msg("Hãy nhập Gmail.");
 
  try{
-  if(authMode==="login"){
+  if(window.authMode==="login"){
    if(!password)return msg("Hãy nhập mật khẩu.");
 
    await auth.signInWithEmailAndPassword(email,password);
