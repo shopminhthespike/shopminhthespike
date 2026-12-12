@@ -446,6 +446,7 @@ function setAuthMode(mode){
   mode==="register"?"TẠO TÀI KHOẢN":"GỬI EMAIL KHÔI PHỤC";
 }
 
+
 async function submitAuth(){
  const email=document.getElementById("authEmail").value.trim();
  const password=document.getElementById("authPassword").value;
@@ -496,9 +497,10 @@ async function submitAuth(){
   }
 
  }catch(e){
-  console.log("AUTH ERROR:", e.code, e.message);
-  msg((e.code || "ERROR") + " - " + e.message);
+  console.error("AUTH ERROR:",e);
+  msg("Lỗi: "+e.code+" - "+e.message);
  }
+}
 
 async function logout(){
  await auth.signOut();
