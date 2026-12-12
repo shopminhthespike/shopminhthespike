@@ -290,15 +290,16 @@ hr{border-color:#2a4263}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-const firebaseConfig={
- apiKey: "AIzaSyCsBgf9SPmtmrd1OqYpOp-EDhp0PuqrBBg",
- authDomain:"shopminhthespike-38224.firebaseapp.com",
- databaseURL:"https://shopminhthespike-38224-default-rtdb.asia-southeast1.firebasedatabase.app",
- projectId:"shopminhthespike-38224",
- storageBucket:"shopminhthespike-38224.firebasestorage.app",
- messagingSenderId:"287173634301",
- appId:"1:287173634301:web:c1ef3d8335910ba4dff694",
- measurementId:"G-PZ9R2M725D"
+
+const firebaseConfig = {
+  apiKey: "1:287173634301:web:04de912a8d33310bdff694",
+  authDomain: "shopminhthespike-38224.firebaseapp.com",
+  databaseURL: "https://shopminhthespike-38224-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "shopminhthespike-38224",
+  storageBucket: "shopminhthespike-38224.firebasestorage.app",
+  messagingSenderId: "287173634301",
+  appId: "1:287173634301:web:04de912a8d33310bdff694",
+  measurementId: "G-PZ9R2M725D"
 };
 
 firebase.initializeApp(firebaseConfig);
@@ -495,9 +496,9 @@ async function submitAuth(){
   }
 
  }catch(e){
-  msg(e.message);
+  console.log("AUTH ERROR:", e.code, e.message);
+  msg((e.code || "ERROR") + " - " + e.message);
  }
-}
 
 async function logout(){
  await auth.signOut();
