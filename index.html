@@ -301,7 +301,7 @@ const firebaseConfig = {
   appId: "1:287173634301:web:04de912a8d33310bdff694",
   measurementId: "G-PZ9R2M725D"
 };
-
+console.log("Firebase API KEY:", firebaseConfig.apiKey);
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth();
 const db=firebase.firestore();
