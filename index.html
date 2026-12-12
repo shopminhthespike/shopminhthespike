@@ -414,6 +414,7 @@ function contactAdmin(){
  window.open(ZALO,"_blank");
 }
 
+
 function showAuth(){
  document.getElementById("authModal").classList.remove("hidden");
  setAuthMode("login");
@@ -421,35 +422,35 @@ function showAuth(){
 
 function setAuthMode(mode){
  authMode = mode;
+
+ const title = document.getElementById("authTitle");
+ const username = document.getElementById("authUsername");
+ const password = document.getElementById("authPassword");
+ const confirm = document.getElementById("authPasswordConfirm");
+ const submit = document.getElementById("authSubmit");
+
+ if(mode === "login"){
+  title.textContent = "ĐĂNG NHẬP";
+  username.style.display = "none";
+  password.style.display = "";
+  confirm.style.display = "none";
+  submit.textContent = "ĐĂNG NHẬP";
+ }
+ else if(mode === "register"){
+  title.textContent = "ĐĂNG KÝ";
+  username.style.display = "";
+  password.style.display = "";
+  confirm.style.display = "";
+  submit.textContent = "ĐĂNG KÝ";
+ }
+ else if(mode === "reset"){
+  title.textContent = "QUÊN MẬT KHẨU";
+  username.style.display = "none";
+  password.style.display = "none";
+  confirm.style.display = "none";
+  submit.textContent = "GỬI EMAIL KHÔI PHỤC";
+ }
 }
-
-function closeAuth(){
- document.getElementById("authModal").classList.add("hidden");
-}
-
-function setAuthMode(mode){
- authMode=mode;
-
- document.getElementById("authTitle").textContent=
-  mode==="login"?"ĐĂNG NHẬP":
-  mode==="register"?"ĐĂNG KÝ TÀI KHOẢN":"ĐẶT LẠI MẬT KHẨU";
-
- document.getElementById("authUsername").style.display=
-  mode==="register"?"block":"none";
-
- document.getElementById("authPasswordConfirm").style.display=
-  mode==="register"?"block":"none";
-
- document.getElementById("authPassword").style.display=
-  mode==="reset"?"none":"block";
-
- document.getElementById("authEmail").placeholder="Gmail";
-
- document.getElementById("authSubmit").textContent=
-  mode==="login"?"ĐĂNG NHẬP":
-  mode==="register"?"TẠO TÀI KHOẢN":"GỬI EMAIL KHÔI PHỤC";
-}
-
 
 async function submitAuth(){
  const email=document.getElementById("authEmail").value.trim();
