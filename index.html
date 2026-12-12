@@ -469,7 +469,7 @@ async function submitAuth(){
    await auth.signInWithEmailAndPassword(email,password);
    closeAuth();
 
-  }else if(authMode==="register"){
+ }else if(window.authMode==="register"){
 
    if(!username)return msg("Hãy nhập tên đăng nhập.");
    if(username.length<3||username.length>30)
