@@ -419,6 +419,10 @@ function showAuth(){
  setAuthMode("login");
 }
 
+function setAuthMode(mode){
+ authMode = mode;
+}
+
 function closeAuth(){
  document.getElementById("authModal").classList.add("hidden");
 }
